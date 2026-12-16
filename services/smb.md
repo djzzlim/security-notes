@@ -1,6 +1,5 @@
 # SMB
 
-Back to [Services](README.md) | Related: [LDAP](ldap.md) | [NFS](nfs.md) | [MSSQL](mssql.md) | [WinRM](winrm.md)
 
 Reference: [SMB Enumeration Cheatsheet - 0xdf](https://0xdf.gitlab.io/cheatsheets/smb-enum)
 

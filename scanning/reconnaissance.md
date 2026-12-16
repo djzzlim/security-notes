@@ -1,6 +1,5 @@
 # Reconnaissance
 
-Back to [Scanning](README.md) | Related: [Methodology](../methodology/README.md)
 
 ## External Discovery
 

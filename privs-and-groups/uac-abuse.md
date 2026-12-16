@@ -1,6 +1,5 @@
 # UAC Abuse
 
-Back to [Privileges and Groups](README.md) | Related: [BloodyAD](../ad/bloodyad.md)
 
 `userAccountControl` flags change account behavior. Only modify an account when you have the required permission and authorization.
 

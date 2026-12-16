@@ -1,14 +1,8 @@
 # Initial Attacks
 
-Back to [Security Notes](../README.md)
 
 Credential-access techniques used after discovery and before privilege escalation.
 
-| Page | Use |
-|---|---|
-| [AS-REP Roasting](asreproasting.md) | Request crackable AS-REP responses for accounts without pre-authentication |
-| [Kerberoasting](kerberoasting.md) | Request service tickets for accounts with SPNs |
-| [Password Spraying](password-spraying.md) | Test a small set of likely passwords while respecting lockout policy |
 
 ## Rules
 

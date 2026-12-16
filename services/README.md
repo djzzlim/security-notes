@@ -1,19 +1,8 @@
 # Services
 
-Back to [Security Notes](../README.md)
 
 Service-specific enumeration notes. Start with [Scanning](../scanning/README.md), then use the page for each open port.
 
-| Page | Use |
-|---|---|
-| [SMB](smb.md) | Shares, files, users, RID cycling, credential extraction, and SMB vulnerability checks |
-| [LDAP](ldap.md) | Directory binds, `ldapsearch` filters, attribute searches, and directory attack paths |
-| [NFS](nfs.md) | Exports, mount permissions, and writable paths |
-| [HTTP](http.md) | Web content discovery, authentication, and application checks |
-| [MSSQL](mssql.md) | Authentication, queries, file operations, and command execution |
-| [FTP](ftp.md) | Anonymous and authenticated listing, download, and upload checks |
-| [SSH](ssh.md) | Authentication, key-based access, and command execution |
-| [WinRM](winrm.md) | Authentication and remote PowerShell execution |
 
 ## NetExec Setup
 

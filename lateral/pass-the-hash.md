@@ -1,6 +1,5 @@
 # Pass-the-Hash
 
-Back to [Lateral Movement](README.md) | Related: [SMB](../services/smb.md) | [WinRM](../services/winrm.md) | [MSSQL](../services/mssql.md)
 
 Pass-the-Hash authenticates with an NT hash instead of the cleartext password.
 

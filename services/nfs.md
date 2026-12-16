@@ -1,6 +1,5 @@
 # NFS
 
-Back to [Services](README.md) | Related: [SMB](smb.md)
 
 ```bash
 showmount -e <TARGET_IP>

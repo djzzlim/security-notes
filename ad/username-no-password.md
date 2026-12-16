@@ -1,6 +1,5 @@
 # Username - No Password
 
-Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md)
 
 Use this phase when you have a username or user list but no valid password.
 

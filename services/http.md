@@ -1,6 +1,5 @@
 # HTTP
 
-Back to [Services](README.md)
 
 ## Initial Checks
 

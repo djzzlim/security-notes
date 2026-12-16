@@ -1,6 +1,5 @@
 # Kerberos
 
-Back to [Password Cracking](README.md) | Related: [Kerberoasting](../initial-attacks/kerberoasting.md) | [AS-REP Roasting](../initial-attacks/asreproasting.md)
 
 ## Hashcat
 

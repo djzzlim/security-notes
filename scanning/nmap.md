@@ -1,6 +1,5 @@
 # Nmap
 
-Back to [Scanning](README.md) | Related: [Reconnaissance](reconnaissance.md)
 
 ## Quick Service Scan
 

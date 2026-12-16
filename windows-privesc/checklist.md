@@ -1,6 +1,5 @@
 # Windows PrivEsc Checklist
 
-Back to [Windows PrivEsc](README.md)
 
 ## Identity and Host
 

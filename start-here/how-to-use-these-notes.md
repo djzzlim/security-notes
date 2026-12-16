@@ -1,6 +1,5 @@
 # How to Use These Notes
 
-Back to [Security Notes](../README.md)
 
 ## Purpose
 

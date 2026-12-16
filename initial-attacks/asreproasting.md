@@ -1,6 +1,5 @@
 # AS-REP Roasting
 
-Back to [Initial Attacks](README.md) | Related: [Username - No Password](../ad/username-no-password.md)
 
 Accounts with `DONT_REQ_PREAUTH` return a crackable AS-REP response without a password.
 

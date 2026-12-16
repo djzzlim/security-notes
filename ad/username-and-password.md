@@ -1,6 +1,5 @@
 # Username and Password
 
-Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md)
 
 Use this phase after you have a valid domain account. Start with read-only enumeration, then test the permissions the account actually has.
 
@@ -40,9 +39,3 @@ nxc smb <DC_IP> -u '<USERNAME>' -p '<PASSWORD>' --laps
 bloodyAD --host <DC_IP> -d '<DOMAIN>' -u '<USERNAME>' -p '<PASSWORD>' \
   get writable --detail
 ```
-
-## Next
-
-* [Privileges and Groups](../privs-and-groups/README.md)
-* [Lateral Movement](../lateral/README.md)
-* [Windows PrivEsc](../windows-privesc/README.md)

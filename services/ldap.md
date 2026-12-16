@@ -1,6 +1,5 @@
 # LDAP
 
-Back to [Services](README.md) | Related: [SMB](smb.md) | [WinRM](winrm.md) | [MSSQL](mssql.md)
 
 Reference: [LDAP Enumeration with ldapsearch - Shinning Star](https://myshinningstar.com/2024/10/23/ldap-enumeration-with-ldapsearch/)
 

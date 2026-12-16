@@ -1,6 +1,5 @@
 # AD Enumeration
 
-Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md) | [SMB](../services/smb.md) | [LDAP](../services/ldap.md) | [BloodyAD](bloodyad.md)
 
 ## Local Context
 

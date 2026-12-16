@@ -1,6 +1,5 @@
 # No Credentials
 
-Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md)
 
 Start with unauthenticated access. Null and guest sessions are uncommon but cheap to test.
 
@@ -34,8 +33,3 @@ lookupsids <SID>
 nxc ldap <DC_IP> -u '' -p '' --users
 nxc ldap <DC_IP> -u '' -p '' --groups
 ```
-
-## Next
-
-* Use collected usernames for [AS-REP Roasting](../initial-attacks/asreproasting.md).
-* Check share access in [SMB](../services/smb.md).

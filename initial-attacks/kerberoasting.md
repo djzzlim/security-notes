@@ -1,6 +1,5 @@
 # Kerberoasting
 
-Back to [Initial Attacks](README.md) | Related: [Username and Password](../ad/username-and-password.md)
 
 Any valid domain account can request service tickets for accounts with an SPN. The ticket is encrypted with the service account password hash.
 

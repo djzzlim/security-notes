@@ -1,6 +1,5 @@
 # Persistence
 
-Back to [Security Notes](../README.md)
 
 Persistence is rarely appropriate for a lab and must be explicitly authorized on an engagement. Document every change and remove it during cleanup.
 
@@ -13,12 +12,6 @@ Persistence is rarely appropriate for a lab and must be explicitly authorized on
 | Scheduled tasks | Task name, trigger, action, removal step |
 | Credentials | Source, storage location, rotation requirement |
 | Directory objects | DN, modified attribute, original value |
-
-## Related
-
-* [Credential Harvesting](../services/smb.md#credential-harvesting)
-* [Password Cracking](../password-cracking/README.md)
-* [Lateral Movement](../lateral/README.md)
 
 ## Rule
 

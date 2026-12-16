@@ -1,6 +1,5 @@
 # GenericWrite and RBCD
 
-Back to [Privileges and Groups](README.md) | Related: [BloodyAD](../ad/bloodyad.md)
 
 `GenericWrite` over a computer account can allow an attacker to configure Resource-Based Constrained Delegation (RBCD). The controlled account can then impersonate users to the target service.
 

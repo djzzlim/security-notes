@@ -1,6 +1,5 @@
 # Lab Note Template
 
-Back to [Lab Notes](README.md)
 
 > Sanitize the note before publishing. Do not include flags, answers, credentials, or target-identifying details.
 
@@ -50,10 +49,6 @@ What was the local weakness or misconfiguration?
 * 
 
 ## Lessons
-
-* 
-
-## References
 
 * 
 

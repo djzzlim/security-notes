@@ -1,12 +1,8 @@
 # Linux PrivEsc
 
-Back to [Security Notes](../README.md)
 
 Local Linux enumeration and privilege-escalation checks.
 
-| Page | Use |
-|---|---|
-| [Checklist](checklist.md) | Identity, sudo, SUID, cron, services, and writable paths |
 
 ## Order
 

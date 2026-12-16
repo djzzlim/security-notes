@@ -1,6 +1,5 @@
 # WinRM
 
-Back to [Services](README.md) | Related: [SMB](smb.md) | [MSSQL](mssql.md) | [SSH](ssh.md)
 
 WinRM usually listens on TCP 5985 for HTTP and TCP 5986 for HTTPS. A successful login does not always mean the account is allowed to execute commands remotely.
 

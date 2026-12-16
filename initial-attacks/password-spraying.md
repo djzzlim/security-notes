@@ -1,6 +1,5 @@
 # Password Spraying
 
-Back to [Initial Attacks](README.md) | Related: [Username - No Password](../ad/username-no-password.md)
 
 Password spraying tries one password across many users. Check the domain password policy and lockout threshold first.
 

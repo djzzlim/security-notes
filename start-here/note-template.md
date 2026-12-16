@@ -1,6 +1,5 @@
 # Note Template
 
-Back to [Security Notes](../README.md)
 
 > Copy this template into a new page, replace the placeholders, and add the page to `SUMMARY.md`.
 
@@ -74,10 +73,6 @@ Describe the impact without including flags, credentials, or client data.
 * 
 
 ## Lessons
-
-* 
-
-## References
 
 * 
 

@@ -1,6 +1,5 @@
 # Ligolo-ng
 
-Back to [Forwarding](README.md)
 
 Ligolo-ng creates a TUN interface for pivoting without a SOCKS proxy.
 

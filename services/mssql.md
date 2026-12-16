@@ -1,6 +1,5 @@
 # MSSQL
 
-Back to [Services](README.md) | Related: [SMB](smb.md) | [WinRM](winrm.md)
 
 MSSQL commonly listens on TCP 1433. Confirm the authentication mode, database access, and whether `xp_cmdshell` is available before attempting execution.
 

@@ -1,13 +1,8 @@
 # Scanning
 
-Back to [Security Notes](../README.md)
 
 Start with a repeatable scan, then move to targeted service enumeration. Record the command and output so the results can be reproduced.
 
-| Page | Use |
-|---|---|
-| [Reconnaissance](reconnaissance.md) | External and internal discovery, target inventory, and note-taking |
-| [Nmap](nmap.md) | Port, service, script, and output options |
 
 ## Order
 

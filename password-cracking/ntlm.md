@@ -1,6 +1,5 @@
 # NTLM
 
-Back to [Password Cracking](README.md) | Related: [Pass-the-Hash](../lateral/pass-the-hash.md)
 
 ## Hashcat
 
