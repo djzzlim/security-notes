@@ -30,13 +30,34 @@ When TCP 445 is open:
 | `nmap` | Service detection and SMB vulnerability scripts |
 | `smbmap`, `enum4linux-ng` | Alternative share and host enumeration |
 
+Tool setup:
+
+```bash
+pipx install git+https://github.com/Pennyw0rth/NetExec
+sudo apt install smbclient nmap
+pipx install impacket
+docker run --rm -it blacklanternsecurity/manspider
+```
+
 ### Host and Share Enumeration
 
 ```bash
 nxc smb <TARGET_IP>
+nxc smb <TARGET_IP> --shares
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --shares
 nxc smb <TARGET_IP> -u 'guest' -p '' --shares
+nxc smb <TARGET_IP> -u 'guest' -p '<INVALID_PASSWORD>' --shares
+nxc smb <TARGET_IP> --shares -u '<INVALID_USER>' -p '<INVALID_PASSWORD>'
 smbclient -N -L //<TARGET_IP>
+smbclient -L //<TARGET_IP> -U '<USERNAME>'
+echo exit | smbclient -L //<TARGET_IP>
+```
+
+Alternative share enumeration:
+
+```bash
+smbmap -H <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>'
+enum4linux-ng -A <TARGET_IP>
 ```
 
 The basic `nxc smb` banner usually shows the hostname, domain, Windows build, whether signing is required, and whether SMBv1 is enabled.
@@ -58,8 +79,10 @@ smbclient //<TARGET_IP>/<SHARE> -U '<USERNAME>' '<PASSWORD>'
 Inside `smbclient`:
 
 ```text
-recurse on
+cd <DIR>
 ls
+get <FILE>
+recurse on
 mget *
 ```
 
@@ -74,6 +97,12 @@ manspider.py --threads 256 <TARGET_CIDR> -u '<USERNAME>' -p '<PASSWORD>'
 ```
 
 `spider_plus` records share-file metadata, including paths, timestamps, and sizes. `manspider` searches large shares for filenames and content, including PDFs and Office documents.
+
+Inspect the collected metadata:
+
+```bash
+cat /tmp/nxc_spider_plus/<TARGET_IP>.json
+```
 
 ### Kerberos Authentication
 
@@ -105,7 +134,13 @@ Manual RPC lookup:
 rpcclient <TARGET_IP> -U 'guest%'
 ```
 
-At the `rpcclient` prompt, use `lookupnames <USERNAME>` and `lookupsids <SID>` to move between names and SIDs.
+At the `rpcclient` prompt:
+
+```text
+lookupnames <USERNAME>
+lookupsids <SID>
+```
+
 
 ### Vulnerability Checks
 
