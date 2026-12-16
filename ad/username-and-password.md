@@ -18,7 +18,7 @@ nxc ldap <DC_IP> -u '<USERNAME>' -p '<PASSWORD>' \
   --kerberoasting <KERBEROAST_OUTPUT>
 ```
 
-See [Kerberoasting](../initial-attacks/kerberoasting.md).
+See [Kerberoasting](../initial-attacks/kerberoasting.md), including [targetedKerberoast](../initial-attacks/kerberoasting.md#targeted-kerberoasting) for users without an existing SPN.
 
 ## BloodHound
 

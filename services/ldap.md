@@ -159,7 +159,7 @@ nxc ldap <TARGET_IP> -u <USERS_FILE> -p '' \
   --asreproast <ASREP_OUTPUT>
 ```
 
-See [Kerberoasting](../initial-attacks/kerberoasting.md) and [AS-REP Roasting](../initial-attacks/asreproasting.md).
+See [Kerberoasting](../initial-attacks/kerberoasting.md), including [targetedKerberoast](../initial-attacks/kerberoasting.md#targeted-kerberoasting) for users without an existing SPN, and [AS-REP Roasting](../initial-attacks/asreproasting.md).
 
 ### BloodHound Collection
 
