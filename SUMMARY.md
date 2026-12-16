@@ -73,6 +73,7 @@
 
 * [Overview](windows-privesc/README.md)
 * [Checklist](windows-privesc/checklist.md)
+* [Tokens & Potato Attacks](windows-privesc/tokens-and-potatoes.md)
 
 ## Linux PrivEsc
 
