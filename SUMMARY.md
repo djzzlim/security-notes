@@ -19,11 +19,10 @@
 
 ## Services
 
-* [Services](services/README.md)
-  * [SMB](services/smb.md)
-  * [LDAP](services/ldap.md)
-  * [NFS](services/nfs.md)
-  * [HTTP](services/http.md)
+* [SMB](services/smb.md)
+* [LDAP](services/ldap.md)
+* [NFS](services/nfs.md)
+* [HTTP](services/http.md)
 
 ## Active Directory
 
