@@ -43,26 +43,23 @@
 ## Active Directory
 
 * [AD Methodology](ad/methodology.md)
-* [No Credentials](ad/no-credentials.md)
-* [Username - No Password](ad/username-no-password.md)
-* [Username and Password](ad/username-and-password.md)
-* [AD Enumeration](ad/enumeration.md)
-* [BloodyAD](ad/bloodyad.md)
-* [NetExec (nxc)](ad/netexec.md)
-* [Kerberos Authentication](ad/kerberos.md)
-* [BloodHound & SharpHound](ad/bloodhound.md)
-* [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
-
-## Initial Attacks
-
-* [AS-REP Roasting](initial-attacks/asreproasting.md)
-* [Kerberoasting](initial-attacks/kerberoasting.md)
-* [Password Spraying](initial-attacks/password-spraying.md)
-
-## Privileges and Groups
-
-* [GenericWrite and RBCD](privs-and-groups/genericwrite-rbcd.md)
-* [UAC Abuse](privs-and-groups/uac-abuse.md)
+* Authentication & Enumeration
+  * [No Credentials](ad/no-credentials.md)
+  * [Username - No Password](ad/username-no-password.md)
+  * [Username and Password](ad/username-and-password.md)
+  * [AD Enumeration](ad/enumeration.md)
+  * [Kerberos Authentication](ad/kerberos.md)
+* Tools
+  * [NetExec (nxc)](ad/netexec.md)
+  * [BloodyAD](ad/bloodyad.md)
+  * [BloodHound & SharpHound](ad/bloodhound.md)
+* Initial Access
+  * [AS-REP Roasting](ad/asreproasting.md)
+  * [Kerberoasting](ad/kerberoasting.md)
+  * [Password Spraying](ad/password-spraying.md)
+* AD Privilege Escalation
+  * [GenericWrite and RBCD](ad/genericwrite-rbcd.md)
+  * [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
 
 ## Lateral Movement
 
@@ -81,6 +78,7 @@
 * [Credential Dumping](windows-privesc/credential-dumping.md)
 * [Local PrivEsc](windows-privesc/local-privesc.md)
 * [Privileged Group Abuses](windows-privesc/group-abuses.md)
+* [UAC Abuse](windows-privesc/uac-abuse.md)
 
 ## Linux PrivEsc
 
@@ -92,7 +90,7 @@
 * [Kerberos](password-cracking/kerberos.md)
 * [NTLM](password-cracking/ntlm.md)
 
-## Forwarding
+## Pivoting & Tunnelling
 
 * [SSH](forwarding/ssh.md)
 * [Chisel](forwarding/chisel.md)
