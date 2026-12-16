@@ -1,6 +1,6 @@
-# Windows and Active Directory
+# AD Enumeration
 
-Back to [Cheatsheets](README.md)
+Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md) | [NetExec](netexec.md) | [BloodyAD](bloodyad.md)
 
 ## Local Context
 
@@ -36,12 +36,16 @@ net session
 
 ## SMB Enumeration
 
+See [SMB](../services/smb.md) for share, file, and RID enumeration.
+
 ```bash
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --shares
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --users
 ```
 
 ## LDAP Enumeration
+
+See [LDAP](../services/ldap.md) for `ldapsearch` filters and attribute searches.
 
 ```bash
 nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --users
@@ -50,11 +54,11 @@ nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --groups
 
 ## NetExec
 
-For protocol coverage, authentication methods, modules, and credential operations, see the [NetExec cheatsheet](netexec.md).
+For protocol coverage, authentication methods, modules, and credential operations, see [NetExec](netexec.md).
 
 ## BloodyAD
 
-For targeted LDAP/SAMR reads and permission abuse, see the [BloodyAD cheatsheet](bloodyad.md). It includes the `GenericWrite` to RBCD example and the follow-up S4U2Proxy step.
+For targeted LDAP/SAMR reads and permission abuse, see [BloodyAD](bloodyad.md). It includes the `GenericWrite` to RBCD example and the follow-up S4U2Proxy step.
 
 ## Remote Management
 

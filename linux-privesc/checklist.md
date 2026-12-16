@@ -1,6 +1,6 @@
-# Linux
+# Linux PrivEsc Checklist
 
-Back to [Cheatsheets](README.md)
+Back to [Linux PrivEsc](README.md)
 
 ## System Information
 

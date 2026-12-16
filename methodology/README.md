@@ -7,7 +7,7 @@ A repeatable workflow for authorized security testing. Adapt the depth and order
 | Phase | Page | Focus |
 |---|---|---|
 | 1 | [Engagement Workflow](engagement-workflow.md) | Scoping, execution order, evidence, and reporting |
-| 2 | [Reconnaissance](reconnaissance.md) | Discovery, enumeration, and building a target picture |
+| 2 | [Reconnaissance](../scanning/reconnaissance.md) | Discovery, enumeration, and building a target picture |
 
 ## Core principles
 

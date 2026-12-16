@@ -1,6 +1,6 @@
 # NetExec
 
-Back to [Cheatsheets](README.md) · Related: [Windows and Active Directory](windows-ad.md) · [BloodyAD](bloodyad.md)
+Back to [Active Directory](README.md) | Related: [AD Enumeration](enumeration.md) | [BloodyAD](bloodyad.md)
 
 [NetExec](https://github.com/Pennyw0rth/NetExec) is a network service exploitation and enumeration toolkit. The `nxc` command replaces the older `crackmapexec` command and works across SMB, LDAP, MSSQL, SSH, WinRM, FTP, RDP, and other protocols.
 

@@ -1,6 +1,6 @@
 # Reconnaissance
 
-Back to [Methodology](README.md)
+Back to [Scanning](README.md) | Related: [Methodology](../methodology/README.md)
 
 ## External Discovery
 
@@ -69,7 +69,7 @@ nxc ldap <TARGET_IP>
 nxc nfs <TARGET_IP> --enum-shares
 ```
 
-Use the protocol-specific pages in [Cheatsheets](../cheatsheets/README.md) for follow-up commands.
+Use the protocol-specific pages in [Services](../services/README.md) for follow-up commands.
 
 ## Note-Taking
 

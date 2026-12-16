@@ -1,10 +1,10 @@
 # BloodyAD
 
-Back to [Cheatsheets](README.md) · Related: [Windows and Active Directory](windows-ad.md)
+Back to [Active Directory](README.md) | Related: [AD Enumeration](enumeration.md) | [NetExec](netexec.md)
 
 [BloodyAD](https://github.com/CravateRouge/bloodyAD) performs targeted LDAP and SAMR operations against a domain controller. It is useful for reading directory attributes and for abusing delegated permissions during an authorized Active Directory assessment.
 
-> References: [BloodyAD notes — GenericWrite example](https://notes.incendium.rocks/pentesting-notes/windows-pentesting/tools/bloodyad#genericwrite-example) · [BloodyAD cheatsheet](https://sn0xs-organization.gitbook.io/notes/cheatsheets/bloodyad)
+> References: [BloodyAD notes - GenericWrite example](https://notes.incendium.rocks/pentesting-notes/windows-pentesting/tools/bloodyad#genericwrite-example) | [BloodyAD cheatsheet](https://sn0xs-organization.gitbook.io/notes/cheatsheets/bloodyad)
 
 ## Installation
 

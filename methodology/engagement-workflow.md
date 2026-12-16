@@ -24,7 +24,7 @@ Build a target inventory before deep testing:
 * Technology fingerprints and third-party dependencies
 * Public documents, repositories, and metadata
 
-See [Reconnaissance](reconnaissance.md) for a practical checklist.
+See [Reconnaissance](../scanning/reconnaissance.md) for a practical checklist.
 
 ## 3. Enumeration
 

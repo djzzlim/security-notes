@@ -1,6 +1,6 @@
-# Web
+# HTTP
 
-Back to [Cheatsheets](README.md)
+Back to [Services](README.md)
 
 ## Initial Checks
 

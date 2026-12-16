@@ -63,7 +63,7 @@ Use lowercase, hyphen-separated filenames:
 
 ```text
 methodology/engagement-workflow.md
-cheatsheets/windows-ad.md
+ad/enumeration.md
 lab-notes/example-lab.md
 ```
 

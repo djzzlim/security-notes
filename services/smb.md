@@ -1,14 +1,12 @@
-# SMB, LDAP, and NFS
+# SMB
 
-Back to [Cheatsheets](README.md)
-
-## SMB Enumeration
+Back to [Services](README.md) | Related: [NetExec](../ad/netexec.md) | [LDAP](ldap.md) | [NFS](nfs.md)
 
 Reference: [SMB Enumeration Cheatsheet - 0xdf](https://0xdf.gitlab.io/cheatsheets/smb-enum)
 
 SMB normally listens on TCP 445. The primary goal is usually the file system: find readable data, writable locations, and clues for the next step. User enumeration and missing patches are secondary checks.
 
-### Checklist
+## Checklist
 
 When TCP 445 is open:
 
@@ -19,7 +17,7 @@ When TCP 445 is open:
 5. Enumerate users and groups through RID cycling or SAMR.
 6. Check for SMB vulnerabilities on older or unpatched systems.
 
-### Tools
+## Tools
 
 | Tool | Use |
 |---|---|
@@ -39,7 +37,7 @@ pipx install impacket
 docker run --rm -it blacklanternsecurity/manspider
 ```
 
-### Host and Share Enumeration
+## Host and Share Enumeration
 
 ```bash
 nxc smb <TARGET_IP>
@@ -69,7 +67,7 @@ Try more than one authentication path before concluding that SMB is inaccessible
 * Valid domain or local credentials
 * Kerberos where NTLM authentication is disabled
 
-### Browse Shares
+## Browse Shares
 
 ```bash
 smbclient //<TARGET_IP>/<SHARE> -N
@@ -86,7 +84,7 @@ recurse on
 mget *
 ```
 
-### Spider Shares
+## Spider Shares
 
 ```bash
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M spider_plus
@@ -104,7 +102,7 @@ Inspect the collected metadata:
 cat /tmp/nxc_spider_plus/<TARGET_IP>.json
 ```
 
-### Kerberos Authentication
+## Kerberos Authentication
 
 ```bash
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -k
@@ -113,7 +111,7 @@ smbclient.py '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_HOST>' -k -no-pass
 
 Inside the Impacket client, use `shares`, `use <SHARE>`, and `ls`.
 
-### User and Object Enumeration
+## User and Object Enumeration
 
 RID cycling:
 
@@ -141,8 +139,7 @@ lookupnames <USERNAME>
 lookupsids <SID>
 ```
 
-
-### Vulnerability Checks
+## Vulnerability Checks
 
 ```bash
 nmap --script smb-vuln* -p 139,445 <TARGET_IP>
@@ -150,7 +147,7 @@ nmap --script smb-vuln* -p 139,445 <TARGET_IP>
 
 SMB vulnerabilities are less common than misconfigurations, but older systems are worth checking for MS06-025, MS08-067, and MS17-010.
 
-### Samba
+## Samba
 
 `smbclient` also works against Samba shares on Linux hosts. Use service detection to identify the Samba version and check for known issues:
 
@@ -159,120 +156,3 @@ nmap -sCV -p 139,445 <TARGET_IP>
 ```
 
 If the version is not clear from the scan, capture a null-session negotiation with `tcpdump` while running `smbclient -L <TARGET_IP>`, then inspect the SMB packet capture.
-
-## LDAP Enumeration
-
-Reference: [LDAP Enumeration with ldapsearch - Shinning Star](https://myshinningstar.com/2024/10/23/ldap-enumeration-with-ldapsearch/)
-
-Install the OpenLDAP client utilities:
-
-```bash
-sudo apt install ldap-utils
-```
-
-Active Directory-style simple bind:
-
-```bash
-ldapsearch -x -H ldap://<DC_IP> \
-  -D '<USERNAME>@<DOMAIN>' -w '<PASSWORD>' \
-  -b 'DC=<DOMAIN>,DC=<TLD>'
-```
-
-OpenLDAP-style bind:
-
-```bash
-ldapsearch -x -H ldap://<TARGET_IP> \
-  -D 'uid=<USERNAME>,ou=people,dc=<DOMAIN>,dc=<TLD>' \
-  -w '<PASSWORD>' -b 'dc=<DOMAIN>,dc=<TLD>'
-```
-
-If the bind fails, verify the expected DN or UPN format rather than assuming the credential is invalid. Add `-x` when the client defaults to SASL and you need a simple bind.
-
-### Retrieve a Specific User
-
-```bash
-ldapsearch -x -H ldap://<DC_IP> \
-  -D '<USERNAME>@<DOMAIN>' -w '<PASSWORD>' \
-  -b 'DC=<DOMAIN>,DC=<TLD>' \
-  '(sAMAccountName=<TARGET_USER>)' '*'
-```
-
-`'*'` returns all attributes. Request specific attributes when the full record is too noisy.
-
-### Search the Description Field
-
-Users with a non-empty description:
-
-```bash
-ldapsearch -x -H ldap://<DC_IP> \
-  -D '<USERNAME>@<DOMAIN>' -w '<PASSWORD>' \
-  -b 'DC=<DOMAIN>,DC=<TLD>' \
-  '(&(objectClass=user)(description=*))' 'description'
-```
-
-Exclude default built-in descriptions and show only matching values:
-
-```bash
-ldapsearch -x -H ldap://<DC_IP> \
-  -D '<USERNAME>@<DOMAIN>' -w '<PASSWORD>' \
-  -b 'DC=<DOMAIN>,DC=<TLD>' \
-  '(&(objectClass=user)(description=*)(!(description=Built-in account*)))' \
-  'description' | grep '^description'
-```
-
-If computer objects appear in the results, add `(!(objectClass=computer))` to the filter or use `(objectCategory=person)`.
-
-### LAPS Passwords
-
-Requires permission to read the LAPS attribute:
-
-```bash
-ldapsearch -x -H ldap://<DC_IP> \
-  -D '<USERNAME>@<DOMAIN>' -w '<PASSWORD>' \
-  -b 'DC=<DOMAIN>,DC=<TLD>' \
-  '(ms-mcs-admpwd=*)' ms-mcs-admpwd
-```
-
-`ms-mcs-admpwd` is the legacy LAPS attribute. Newer Windows LAPS deployments may expose different attributes.
-
-### Kerberoastable Accounts
-
-Users with a service principal name:
-
-```bash
-ldapsearch -x -H ldap://<DC_IP> \
-  -D '<USERNAME>@<DOMAIN>' -w '<PASSWORD>' \
-  -b 'DC=<DOMAIN>,DC=<TLD>' \
-  '(servicePrincipalName=*)' sAMAccountName servicePrincipalName
-```
-
-### Filter Notes
-
-* Quote filters so the shell does not expand `*`.
-* `attribute=*` means the attribute exists and is non-empty.
-* `!` negates a condition inside an `(&(...))` filter.
-* Start broad, then request only the attributes needed for the finding.
-
-## NFS
-
-```bash
-showmount -e <TARGET_IP>
-nxc nfs <TARGET_IP> --enum-shares
-```
-
-Mount an authorized export:
-
-```bash
-sudo mount -t nfs <TARGET_IP>:/<EXPORT> /mnt/<MOUNT>
-```
-
-Review:
-
-* Export path and allowed clients
-* `root_squash` versus `no_root_squash`
-* File ownership and permissions
-* Writable directories and configuration files
-
-## Reminder
-
-Protocol enumeration is only the start. Explain what the share, directory entry, or export allows an authenticated user to do.
