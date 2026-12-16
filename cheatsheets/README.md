@@ -11,7 +11,7 @@ Reference material for common environments. Commands use placeholders and should
 | [NetExec](netexec.md) | SMB, LDAP, MSSQL, SSH, WinRM, FTP, and AD module reference |
 | [BloodyAD](bloodyad.md) | LDAP/SAMR attribute reads and Active Directory permission abuse |
 | [Web](web.md) | Content discovery, authentication, and common application checks |
-| [SMB, LDAP, and NFS](smb-ldap-nfs.md) | SMB enumeration workflow, share browsing, LDAP binds, and NFS exports |
+| [SMB, LDAP, and NFS](smb-ldap-nfs.md) | SMB enumeration, ldapsearch filters, and NFS exports |
 
 ## Placeholder convention
 
