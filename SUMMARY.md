@@ -43,23 +43,19 @@
 ## Active Directory
 
 * [AD Methodology](ad/methodology.md)
-* Authentication & Enumeration
-  * [No Credentials](ad/no-credentials.md)
-  * [Username - No Password](ad/username-no-password.md)
-  * [Username and Password](ad/username-and-password.md)
-  * [AD Enumeration](ad/enumeration.md)
-  * [Kerberos Authentication](ad/kerberos.md)
-* Tools
-  * [NetExec (nxc)](ad/netexec.md)
-  * [BloodyAD](ad/bloodyad.md)
-  * [BloodHound & SharpHound](ad/bloodhound.md)
-* Initial Access
-  * [AS-REP Roasting](ad/asreproasting.md)
-  * [Kerberoasting](ad/kerberoasting.md)
-  * [Password Spraying](ad/password-spraying.md)
-* AD Privilege Escalation
-  * [GenericWrite and RBCD](ad/genericwrite-rbcd.md)
-  * [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
+* [No Credentials](ad/no-credentials.md)
+* [Username - No Password](ad/username-no-password.md)
+* [Username and Password](ad/username-and-password.md)
+* [AD Enumeration](ad/enumeration.md)
+* [Kerberos Authentication](ad/kerberos.md)
+* [NetExec (nxc)](ad/netexec.md)
+* [BloodyAD](ad/bloodyad.md)
+* [BloodHound & SharpHound](ad/bloodhound.md)
+* [AS-REP Roasting](ad/asreproasting.md)
+* [Kerberoasting](ad/kerberoasting.md)
+* [Password Spraying](ad/password-spraying.md)
+* [GenericWrite and RBCD](ad/genericwrite-rbcd.md)
+* [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
 
 ## Lateral Movement
 
