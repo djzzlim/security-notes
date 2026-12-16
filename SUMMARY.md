@@ -75,6 +75,8 @@
 * [Checklist](windows-privesc/checklist.md)
 * [Tokens & Potato Attacks](windows-privesc/tokens-and-potatoes.md)
 * [Credential Dumping](windows-privesc/credential-dumping.md)
+* [Local PrivEsc](windows-privesc/local-privesc.md)
+* [Privileged Group Abuses](windows-privesc/group-abuses.md)
 
 ## Linux PrivEsc
 
