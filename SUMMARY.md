@@ -29,6 +29,8 @@
 * [DNS](services/dns.md)
 * [POP3 / IMAP](services/pop3-imap.md)
 * [RPC](services/rpc.md)
+* [NetBIOS](services/netbios.md)
+* [SNMP](services/snmp.md)
 
 ## Active Directory
 
