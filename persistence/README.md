@@ -16,7 +16,7 @@ Persistence is rarely appropriate for a lab and must be explicitly authorized on
 
 ## Related
 
-* [Credential Harvesting](../services/netexec.md#credential-harvesting)
+* [Credential Harvesting](../services/smb.md#credential-harvesting)
 * [Password Cracking](../password-cracking/README.md)
 * [Lateral Movement](../lateral/README.md)
 

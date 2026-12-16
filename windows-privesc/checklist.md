@@ -48,7 +48,7 @@ cmdkey /list
 reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
 ```
 
-Use [NetExec](../services/netexec.md) credential modules only with authorization.
+Use [SMB credential extraction](../services/smb.md#credential-harvesting) only with authorization.
 
 ## Patch Level
 

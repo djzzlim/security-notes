@@ -1,6 +1,6 @@
 # Remote Management
 
-Back to [Lateral Movement](README.md) | Related: [NetExec](../services/netexec.md)
+Back to [Lateral Movement](README.md) | Related: [WinRM](../services/winrm.md) | [SMB](../services/smb.md) | [SSH](../services/ssh.md)
 
 Use the least invasive remote-management path that proves access.
 

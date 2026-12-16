@@ -1,6 +1,6 @@
 # AD Enumeration
 
-Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md) | [NetExec](../services/netexec.md) | [BloodyAD](bloodyad.md)
+Back to [Active Directory](README.md) | Related: [AD Methodology](methodology.md) | [SMB](../services/smb.md) | [LDAP](../services/ldap.md) | [BloodyAD](bloodyad.md)
 
 ## Local Context
 
@@ -52,9 +52,9 @@ nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --users
 nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --groups
 ```
 
-## NetExec
+## Protocol Pages
 
-For protocol coverage, authentication methods, modules, and credential operations, see [NetExec](../services/netexec.md).
+For protocol coverage, authentication methods, modules, and credential operations, see [SMB](../services/smb.md) and [LDAP](../services/ldap.md).
 
 ## BloodyAD
 

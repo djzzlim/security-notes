@@ -11,5 +11,6 @@ Local Windows enumeration and privilege-escalation checks. Start with [AD Enumer
 ## Related
 
 * [AD Enumeration](../ad/enumeration.md)
-* [NetExec](../services/netexec.md)
-* [Credential Harvesting](../services/netexec.md#credential-harvesting)
+* [SMB](../services/smb.md)
+* [LDAP](../services/ldap.md)
+* [Credential Harvesting](../services/smb.md#credential-harvesting)

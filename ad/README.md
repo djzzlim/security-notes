@@ -11,7 +11,7 @@ Active Directory enumeration and attack paths, organized by the access you curre
 | [Username - No Password](username-no-password.md) | AS-REP roasting and user-only workflows |
 | [Username and Password](username-and-password.md) | Authenticated enumeration and attack paths |
 | [AD Enumeration](enumeration.md) | Local, domain, share, and session checks |
-| [NetExec](../services/netexec.md) | SMB, LDAP, MSSQL, SSH, WinRM, and module reference |
+| [SMB](../services/smb.md) | Host, share, user, session, and command execution checks |
 | [BloodyAD](bloodyad.md) | LDAP/SAMR reads and permission abuse |
 
 ## Related

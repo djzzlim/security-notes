@@ -22,7 +22,10 @@
 * [LDAP](services/ldap.md)
 * [NFS](services/nfs.md)
 * [HTTP](services/http.md)
-* [NetExec](services/netexec.md)
+* [MSSQL](services/mssql.md)
+* [FTP](services/ftp.md)
+* [SSH](services/ssh.md)
+* [WinRM](services/winrm.md)
 
 ## Active Directory
 
