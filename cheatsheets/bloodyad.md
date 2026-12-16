@@ -4,7 +4,23 @@ Back to [Cheatsheets](README.md) · Related: [Windows and Active Directory](wind
 
 [BloodyAD](https://github.com/CravateRouge/bloodyAD) performs targeted LDAP and SAMR operations against a domain controller. It is useful for reading directory attributes and for abusing delegated permissions during an authorized Active Directory assessment.
 
-> Reference: [BloodyAD notes — GenericWrite example](https://notes.incendium.rocks/pentesting-notes/windows-pentesting/tools/bloodyad#genericwrite-example)
+> References: [BloodyAD notes — GenericWrite example](https://notes.incendium.rocks/pentesting-notes/windows-pentesting/tools/bloodyad#genericwrite-example) · [BloodyAD cheatsheet](https://sn0xs-organization.gitbook.io/notes/cheatsheets/bloodyad)
+
+## Installation
+
+Recommended installation in an isolated environment:
+
+```bash
+pipx install git+https://github.com/CravateRouge/bloodyAD
+```
+
+Kali Linux alternative:
+
+```bash
+sudo apt install bloodyad -y
+```
+
+Windows binaries are available from the official [BloodyAD releases](https://github.com/CravateRouge/bloodyAD/releases).
 
 ## Authentication
 
@@ -18,6 +34,12 @@ NT hash authentication:
 
 ```bash
 bloodyAD -u '<USERNAME>' -d '<DOMAIN>' -p ':<NT_HASH>' --host <DC_IP> <ACTION>
+```
+
+Kerberos authentication using the current ticket cache:
+
+```bash
+bloodyAD --host <DC_FQDN> -d '<DOMAIN>' -k <ACTION>
 ```
 
 ## Enumeration
@@ -42,6 +64,19 @@ bloodyAD -u '<USERNAME>' -d '<DOMAIN>' -p '<PASSWORD>' --host <DC_IP> \
 # DNS records
 bloodyAD -u '<USERNAME>' -d '<DOMAIN>' -p '<PASSWORD>' --host <DC_IP> \
   get dnsDump
+```
+
+## Writable ACL Discovery
+
+Find objects where the current account has write access, including permissions that may not appear in BloodHound:
+
+```bash
+bloodyAD -u '<USERNAME>' -d '<DOMAIN>' -p '<PASSWORD>' --host <DC_IP> \
+  get writable --detail
+
+# Include deleted objects
+bloodyAD -u '<USERNAME>' -d '<DOMAIN>' -p '<PASSWORD>' --host <DC_IP> \
+  get writable --include-del
 ```
 
 ## Common Write Operations
