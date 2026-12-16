@@ -17,6 +17,7 @@
 * [Cheatsheets](cheatsheets/README.md)
   * [Linux](cheatsheets/linux.md)
   * [Windows and Active Directory](cheatsheets/windows-ad.md)
+  * [BloodyAD](cheatsheets/bloodyad.md)
   * [Web](cheatsheets/web.md)
   * [SMB, LDAP, and NFS](cheatsheets/smb-ldap-nfs.md)
 

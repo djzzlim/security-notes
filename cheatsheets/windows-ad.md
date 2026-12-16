@@ -48,6 +48,10 @@ nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --users
 nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --groups
 ```
 
+## BloodyAD
+
+For targeted LDAP/SAMR reads and permission abuse, see the [BloodyAD cheatsheet](bloodyad.md). It includes the `GenericWrite` to RBCD example and the follow-up S4U2Proxy step.
+
 ## Remote Management
 
 Use only with valid authorization and the correct account privileges.
