@@ -8,6 +8,7 @@ Reference material for common environments. Commands use placeholders and should
 |---|---|
 | [Linux](linux.md) | Local enumeration, sudo, services, and file permissions |
 | [Windows and Active Directory](windows-ad.md) | Identity, shares, sessions, and domain enumeration |
+| [NetExec](netexec.md) | SMB, LDAP, MSSQL, SSH, WinRM, FTP, and AD module reference |
 | [BloodyAD](bloodyad.md) | LDAP/SAMR attribute reads and Active Directory permission abuse |
 | [Web](web.md) | Content discovery, authentication, and common application checks |
 | [SMB, LDAP, and NFS](smb-ldap-nfs.md) | Share, directory, and export enumeration |
