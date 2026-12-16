@@ -48,6 +48,10 @@
 * [Username and Password](ad/username-and-password.md)
 * [AD Enumeration](ad/enumeration.md)
 * [BloodyAD](ad/bloodyad.md)
+* [NetExec (nxc)](ad/netexec.md)
+* [Kerberos Authentication](ad/kerberos.md)
+* [BloodHound & SharpHound](ad/bloodhound.md)
+* [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
 
 ## Initial Attacks
 
