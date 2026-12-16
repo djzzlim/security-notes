@@ -31,6 +31,14 @@
 * [RPC](services/rpc.md)
 * [NetBIOS](services/netbios.md)
 * [SNMP](services/snmp.md)
+* [Oracle TNS](services/oracle-tns.md)
+* [MQTT](services/mqtt.md)
+* [MySQL](services/mysql.md)
+* [RDP](services/rdp.md)
+* [IPMI](services/ipmi.md)
+* [Redis](services/redis.md)
+* [Webmin](services/webmin.md)
+* [Jenkins](services/jenkins.md)
 
 ## Active Directory
 

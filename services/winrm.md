@@ -25,3 +25,18 @@ See [Remote Management](../lateral/remote-management.md) for more execution path
 * Prefer a single command over an interactive shell when it answers the question.
 * Record the command and output for evidence.
 * Remove uploaded files and other changes during cleanup where authorized.
+
+
+## CrackMapExec & Evil-WinRM
+
+```bash
+crackmapexec winrm <TARGET_IP> -u "<USER>" -p "<PASS>"
+evil-winrm -i <TARGET_IP> -u "<USER>" -p "<PASS>"
+```
+
+## Metasploit WinRM Modules
+
+- `auxiliary/scanner/winrm/winrm_login` (set `PASSWORD` if required by newer Metasploit versions)
+- `auxiliary/scanner/winrm/winrm_auth_methods` (check Basic / Negotiate)
+- `auxiliary/scanner/winrm/winrm_cmd` (execute single command)
+- `exploit/windows/winrm/winrm_script_exec` (set `FORCE_VBS true` for Meterpreter)

