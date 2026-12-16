@@ -2,13 +2,57 @@
 
 Back to [Cheatsheets](README.md)
 
-## SMB
+## SMB Enumeration
+
+Reference: [SMB Enumeration Cheatsheet - 0xdf](https://0xdf.gitlab.io/cheatsheets/smb-enum)
+
+SMB normally listens on TCP 445. The primary goal is usually the file system: find readable data, writable locations, and clues for the next step. User enumeration and missing patches are secondary checks.
+
+### Checklist
+
+When TCP 445 is open:
+
+1. Enumerate the host and note the hostname, domain, OS build, SMB signing state, and SMBv1 state.
+2. List shares with valid credentials, guest, and null authentication.
+3. Browse each readable share and look for files, scripts, backups, and configuration data.
+4. Spider shares at scale and search file names and contents.
+5. Enumerate users and groups through RID cycling or SAMR.
+6. Check for SMB vulnerabilities on older or unpatched systems.
+
+### Tools
+
+| Tool | Use |
+|---|---|
+| `nxc` / `netexec` | Host, share, user, and module-based enumeration |
+| `smbclient` | Interactive share browsing and file transfer |
+| `manspider` | Search large shares by filename, extension, and content |
+| Impacket | `smbclient.py`, `lookupsid.py`, and `samrdump.py` |
+| `nmap` | Service detection and SMB vulnerability scripts |
+| `smbmap`, `enum4linux-ng` | Alternative share and host enumeration |
+
+### Host and Share Enumeration
 
 ```bash
 nxc smb <TARGET_IP>
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --shares
-smbclient -L //<TARGET_IP>/ -U '<USERNAME>'
-smbclient //<TARGET_IP>/<SHARE> -U '<USERNAME>'
+nxc smb <TARGET_IP> -u 'guest' -p '' --shares
+smbclient -N -L //<TARGET_IP>
+```
+
+The basic `nxc smb` banner usually shows the hostname, domain, Windows build, whether signing is required, and whether SMBv1 is enabled.
+
+Try more than one authentication path before concluding that SMB is inaccessible:
+
+* No credentials
+* Guest or a bad username with a blank password
+* Valid domain or local credentials
+* Kerberos where NTLM authentication is disabled
+
+### Browse Shares
+
+```bash
+smbclient //<TARGET_IP>/<SHARE> -N
+smbclient //<TARGET_IP>/<SHARE> -U '<USERNAME>' '<PASSWORD>'
 ```
 
 Inside `smbclient`:
@@ -18,6 +62,68 @@ recurse on
 ls
 mget *
 ```
+
+### Spider Shares
+
+```bash
+nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M spider_plus
+nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M spider_plus \
+  -o DOWNLOAD_FLAG=True
+
+manspider.py --threads 256 <TARGET_CIDR> -u '<USERNAME>' -p '<PASSWORD>'
+```
+
+`spider_plus` records share-file metadata, including paths, timestamps, and sizes. `manspider` searches large shares for filenames and content, including PDFs and Office documents.
+
+### Kerberos Authentication
+
+```bash
+nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -k
+smbclient.py '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_HOST>' -k -no-pass
+```
+
+Inside the Impacket client, use `shares`, `use <SHARE>`, and `ls`.
+
+### User and Object Enumeration
+
+RID cycling:
+
+```bash
+lookupsid.py 'guest@<TARGET_IP>' -no-pass
+nxc smb <TARGET_IP> -u 'guest' -p '' --rid-brute
+```
+
+SAM remote interface:
+
+```bash
+samrdump.py '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_IP>'
+```
+
+Manual RPC lookup:
+
+```bash
+rpcclient <TARGET_IP> -U 'guest%'
+```
+
+At the `rpcclient` prompt, use `lookupnames <USERNAME>` and `lookupsids <SID>` to move between names and SIDs.
+
+### Vulnerability Checks
+
+```bash
+nmap --script smb-vuln* -p 139,445 <TARGET_IP>
+```
+
+SMB vulnerabilities are less common than misconfigurations, but older systems are worth checking for MS06-025, MS08-067, and MS17-010.
+
+### Samba
+
+`smbclient` also works against Samba shares on Linux hosts. Use service detection to identify the Samba version and check for known issues:
+
+```bash
+nmap -sCV -p 139,445 <TARGET_IP>
+```
+
+If the version is not clear from the scan, capture a null-session negotiation with `tcpdump` while running `smbclient -L <TARGET_IP>`, then inspect the SMB packet capture.
 
 ## LDAP
 
