@@ -26,6 +26,9 @@
 * [FTP](services/ftp.md)
 * [SSH](services/ssh.md)
 * [WinRM](services/winrm.md)
+* [DNS](services/dns.md)
+* [POP3 / IMAP](services/pop3-imap.md)
+* [RPC](services/rpc.md)
 
 ## Active Directory
 
