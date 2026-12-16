@@ -22,6 +22,7 @@
 * [LDAP](services/ldap.md)
 * [NFS](services/nfs.md)
 * [HTTP](services/http.md)
+* [NetExec](services/netexec.md)
 
 ## Active Directory
 
@@ -30,7 +31,6 @@
 * [Username - No Password](ad/username-no-password.md)
 * [Username and Password](ad/username-and-password.md)
 * [AD Enumeration](ad/enumeration.md)
-* [NetExec](ad/netexec.md)
 * [BloodyAD](ad/bloodyad.md)
 
 ## Initial Attacks

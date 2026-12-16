@@ -10,7 +10,7 @@ Public working notes on offensive security, penetration testing, and the defensi
 |---|---|
 | [Methodology](methodology/README.md) | Repeatable engagement workflow |
 | [Scanning](scanning/README.md) | Reconnaissance, port scanning, and service discovery |
-| [Services](services/README.md) | SMB, LDAP, NFS, and HTTP enumeration |
+| [Services](services/README.md) | SMB, LDAP, NFS, HTTP, and NetExec reference |
 | [Active Directory](ad/README.md) | Access-based AD methodology, enumeration, and tools |
 | [Initial Attacks](initial-attacks/README.md) | AS-REP roasting, Kerberoasting, and password spraying |
 | [Privileges and Groups](privs-and-groups/README.md) | Directory permissions and UAC abuse |

@@ -30,6 +30,6 @@ Use this as a checklist, not a fixed script. The order changes with the access y
 
 * [SMB](../services/smb.md)
 * [LDAP](../services/ldap.md)
-* [NetExec](netexec.md)
+* [NetExec](../services/netexec.md)
 * [BloodyAD](bloodyad.md)
 * [Initial Attacks](../initial-attacks/README.md)

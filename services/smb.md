@@ -1,6 +1,6 @@
 # SMB
 
-Back to [Services](README.md) | Related: [NetExec](../ad/netexec.md) | [LDAP](ldap.md) | [NFS](nfs.md)
+Back to [Services](README.md) | Related: [NetExec](netexec.md) | [LDAP](ldap.md) | [NFS](nfs.md)
 
 Reference: [SMB Enumeration Cheatsheet - 0xdf](https://0xdf.gitlab.io/cheatsheets/smb-enum)
 

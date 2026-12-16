@@ -1,6 +1,6 @@
 # Pass-the-Hash
 
-Back to [Lateral Movement](README.md) | Related: [NetExec](../ad/netexec.md)
+Back to [Lateral Movement](README.md) | Related: [NetExec](../services/netexec.md)
 
 Pass-the-Hash authenticates with an NT hash instead of the cleartext password.
 

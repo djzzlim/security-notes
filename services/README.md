@@ -10,8 +10,8 @@ Service-specific enumeration notes. Start with [Scanning](../scanning/README.md)
 | [LDAP](ldap.md) | Directory binds, `ldapsearch` filters, and attribute searches |
 | [NFS](nfs.md) | Exports, mount permissions, and writable paths |
 | [HTTP](http.md) | Web content discovery, authentication, and application checks |
+| [NetExec](netexec.md) | Shared protocol cheatsheet and module reference |
 
 ## Related
 
-* [NetExec](../ad/netexec.md) for protocol modules and credential operations
 * [Initial Attacks](../initial-attacks/README.md) for Kerberos and password attacks

@@ -1,6 +1,6 @@
 # Remote Management
 
-Back to [Lateral Movement](README.md) | Related: [NetExec](../ad/netexec.md)
+Back to [Lateral Movement](README.md) | Related: [NetExec](../services/netexec.md)
 
 Use the least invasive remote-management path that proves access.
 

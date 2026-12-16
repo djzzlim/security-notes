@@ -48,7 +48,7 @@ cmdkey /list
 reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
 ```
 
-Use [NetExec](../ad/netexec.md) credential modules only with authorization.
+Use [NetExec](../services/netexec.md) credential modules only with authorization.
 
 ## Patch Level
 
