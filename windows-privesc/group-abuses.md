@@ -27,9 +27,11 @@ rlwrap -cAr nc -nlvp 443
 
 ## DNS Admins Abuse
 
-Members can load a custom DLL into the `dns` service, which runs as `SYSTEM` on the Domain Controller.
+Members can load a custom DLL into the `dns` service (`ServerLevelPluginDll`), which runs as `SYSTEM` on the Domain Controller.
 
 **Requirement**: Member of `DnsAdmins` group.
+
+> For full C++ DLL plugin builds (`DnsPluginInitialize` / `DnsPluginCleanup`), `mimilib.dll`, WebDAV/local staging, ADIDNS wildcard/`WPAD` poisoning, and Sigma/Splunk/KQL detection, see [DNS Admin & ADIDNS Attacks](../ad/dns-admins.md).
 
 ```bash
 # 1. Generate malicious DLL

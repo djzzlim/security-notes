@@ -76,7 +76,9 @@
     * [ADCS Template & ACL Abuses](ad/adcs-templates.md)
     * [ADCS Relay & CA Server Attacks](ad/adcs-relay-and-ca.md)
   * [AD FS Attacks](ad/adfs.md)
+  * [Azure AD / Entra ID Attacks](ad/entra-id.md)
   * [Cross-Forest Trusts](ad/cross-forest-trusts.md)
+  * [DNS Admin & ADIDNS Attacks](ad/dns-admins.md)
   * [Exchange Attacks](ad/exchange.md)
   * [SCCM / MECM Attacks](ad/sccm.md)
 

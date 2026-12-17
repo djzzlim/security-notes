@@ -14,6 +14,8 @@ Privilege escalation, lateral movement, persistence, and trust boundary abuse ac
 | [Delegation Attacks](delegation.md) | Unconstrained, Constrained (`S4U`), and RBCD delegation |
 | [ADCS Attacks](adcs.md) | Certificate template, ACL, CA, and NTLM relay attacks (`ESC1`–`ESC16`) |
 | [AD FS Attacks](adfs.md) | Golden SAML, Silver SAML, DKM extraction, and AD FS persistence |
+| [Azure AD / Entra ID Attacks](entra-id.md) | Token theft, PRT, Device Code/AiTM/Consent Grant, `MSOL_*`, `AZUREADSSOACC$`, Azure RBAC |
 | [Cross-Forest Trusts](cross-forest-trusts.md) | Trust key attacks, `SIDHistory`, ExtraSids, PAM, and SQL links |
+| [DNS Admin & ADIDNS Attacks](dns-admins.md) | `DnsAdmins` `ServerLevelPluginDll`, `mimilib.dll`, ADIDNS wildcard/WPAD |
 | [Exchange Attacks](exchange.md) | `PrivExchange`, ProxyLogon/ProxyShell/ProxyNotShell, NTLM relay, GAL/EWS |
 | [SCCM / MECM Attacks](sccm.md) | NAA (`CRED-*`), PXE (`ELEVATE-4`), Site Takeover (`TAKEOVER-*`), Site DB, AdminService/CMPivot |

@@ -381,7 +381,7 @@ Get-AdfsRelyingPartyTrust | ForEach-Object {
 | AD FS required? | Yes | No |
 | Prerequisite | Compromised AD FS server | Organization imported an external SAML cert into Entra ID |
 
-If an organization uses Entra ID's default self-signed signing certificates, the private key is managed by Microsoft and Silver SAML is not possible. When an external certificate is imported (`Application -> Single sign-on -> SAML Signing Certificate -> Import`) and its private key leaks, an attacker can sign forged SAML 2.0 responses directly against the target application's Assertion Consumer Service (ACS) URL.
+If an organization uses Entra ID's default self-signed signing certificates, the private key is managed by Microsoft and Silver SAML is not possible. When an external certificate is imported (`Application -> Single sign-on -> SAML Signing Certificate -> Import`) and its private key leaks, an attacker can sign forged SAML 2.0 responses directly against the target application's Assertion Consumer Service (ACS) URL. See [Azure AD / Entra ID Attacks](entra-id.md) for broader Entra ID, PRT, `MSOL_*`, Seamless SSO, and Azure RBAC attack paths.
 
 ---
 
