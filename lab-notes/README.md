@@ -1,6 +1,5 @@
 # Lab Notes
 
-
 Sanitized notes from labs and practice environments. The goal is to capture methodology and lessons, not flags or walkthrough answers.
 
 ## Rules

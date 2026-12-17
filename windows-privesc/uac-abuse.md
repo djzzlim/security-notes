@@ -1,6 +1,5 @@
 # UAC Abuse
 
-
 `userAccountControl` flags change account behavior. Only modify an account when you have the required permission and authorization.
 
 ## Enable AS-REP Roasting

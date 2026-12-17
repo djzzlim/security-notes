@@ -1,6 +1,5 @@
 # How to Use These Notes
 
-
 ## Purpose
 
 This site is a working notebook, not a polished textbook. Pages should capture the repeatable parts of security work: how to approach a problem, which commands mattered, what the output meant, and what should be done differently next time.

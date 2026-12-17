@@ -1,8 +1,6 @@
 # Scanning
 
-
 Start with a repeatable scan, then move to targeted service enumeration. Record the command and output so the results can be reproduced.
-
 
 ## Order
 

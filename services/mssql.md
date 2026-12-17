@@ -1,6 +1,5 @@
 # MSSQL
 
-
 MSSQL commonly listens on TCP 1433. Confirm the authentication mode, database access, and whether `xp_cmdshell` is available before attempting execution.
 
 ## NetExec Authentication and Information
@@ -59,7 +58,6 @@ nxc mssql <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' \
 * Record the database, query, and returned output together.
 * Do not publish connection strings, credentials, or real database contents.
 
-
 ## Default System Databases
 
 | Database | Description |
@@ -91,11 +89,10 @@ set RHOSTS <TARGET_IP>
 run
 ```
 
-## `mssqlclient.py` & Post-Exploitation
+## `impacket-mssqlclient` & Post-Exploitation
 
 ```bash
-python3 mssqlclient.py Administrator@<TARGET_IP> -windows-auth
-impacket-mssqlclient <DOMAIN>/<USER>:<PASS>@<TARGET_IP> -windows-auth
+impacket-mssqlclient '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_IP>' -windows-auth
 ```
 
 ### `xp_cmdshell` (RCE)

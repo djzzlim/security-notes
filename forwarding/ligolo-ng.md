@@ -1,6 +1,5 @@
 # Ligolo-ng
 
-
 Ligolo-ng creates a TUN interface for pivoting without a SOCKS proxy.
 
 ## Attacker Host

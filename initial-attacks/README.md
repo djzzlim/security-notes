@@ -1,8 +1,6 @@
 # Initial Attacks
 
-
 Credential-access techniques used after discovery and before privilege escalation.
-
 
 ## Rules
 

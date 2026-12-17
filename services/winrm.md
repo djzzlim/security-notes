@@ -1,6 +1,5 @@
 # WinRM
 
-
 WinRM usually listens on TCP 5985 for HTTP and TCP 5986 for HTTPS. A successful login does not always mean the account is allowed to execute commands remotely.
 
 ## NetExec Authentication and Execution
@@ -26,12 +25,10 @@ See [Remote Management](../lateral/remote-management.md) for more execution path
 * Record the command and output for evidence.
 * Remove uploaded files and other changes during cleanup where authorized.
 
-
-## CrackMapExec & Evil-WinRM
+## Evil-WinRM
 
 ```bash
-crackmapexec winrm <TARGET_IP> -u "<USER>" -p "<PASS>"
-evil-winrm -i <TARGET_IP> -u "<USER>" -p "<PASS>"
+evil-winrm -i <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>'
 ```
 
 ## Metasploit WinRM Modules

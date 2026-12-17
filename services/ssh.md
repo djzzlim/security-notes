@@ -1,6 +1,5 @@
 # SSH
 
-
 SSH normally listens on TCP 22. Validate credentials first, then test command execution or key-based access when authorized.
 
 ## NetExec Authentication

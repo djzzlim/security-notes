@@ -1,6 +1,5 @@
 # AS-REP Roasting
 
-
 Accounts with `DONT_REQ_PREAUTH` return a crackable AS-REP response without a password.
 
 ## Linux

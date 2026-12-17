@@ -1,6 +1,5 @@
 # SMB
 
-
 Reference: [SMB Enumeration Cheatsheet - 0xdf](https://0xdf.gitlab.io/cheatsheets/smb-enum)
 
 SMB normally listens on TCP 445. The primary goal is usually the file system: find readable data, writable locations, and clues for the next step. User enumeration and missing patches are secondary checks.
@@ -23,7 +22,7 @@ When TCP 445 is open:
 | `nxc` / `netexec` | Host, share, user, session, module, and credential operations |
 | `smbclient` | Interactive share browsing and file transfer |
 | `manspider` | Search large shares by filename, extension, and content |
-| Impacket | `smbclient.py`, `lookupsid.py`, and `samrdump.py` |
+| Impacket | `impacket-smbclient`, `impacket-lookupsid`, and `impacket-samrdump` |
 | `nmap` | Service detection and SMB vulnerability scripts |
 | `smbmap`, `enum4linux-ng` | Alternative share and host enumeration |
 
@@ -182,7 +181,7 @@ nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M spider_plus
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M spider_plus \
   -o DOWNLOAD_FLAG=True
 
-manspider.py --threads 256 <TARGET_CIDR> -u '<USERNAME>' -p '<PASSWORD>'
+manspider --threads 256 <TARGET_CIDR> -u '<USERNAME>' -p '<PASSWORD>'
 ```
 
 `spider_plus` records share-file metadata, including paths, timestamps, and sizes. `manspider` searches large shares for filenames and content, including PDFs and Office documents.
@@ -209,7 +208,7 @@ nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -M spider_plus \
 
 ```bash
 nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' -k
-smbclient.py '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_HOST>' -k -no-pass
+impacket-smbclient '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_HOST>' -k -no-pass
 ```
 
 Inside the Impacket client, use `shares`, `use <SHARE>`, and `ls`.
@@ -219,14 +218,14 @@ Inside the Impacket client, use `shares`, `use <SHARE>`, and `ls`.
 RID cycling:
 
 ```bash
-lookupsid.py 'guest@<TARGET_IP>' -no-pass
+impacket-lookupsid 'guest@<TARGET_IP>' -no-pass
 nxc smb <TARGET_IP> -u 'guest' -p '' --rid-brute
 ```
 
 SAM remote interface:
 
 ```bash
-samrdump.py '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_IP>'
+impacket-samrdump '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_IP>'
 ```
 
 Manual RPC lookup:
@@ -485,7 +484,6 @@ nmap -sCV -p 139,445 <TARGET_IP>
 
 If the version is not clear from the scan, capture a null-session negotiation with `tcpdump` while running `smbclient -L <TARGET_IP>`, then inspect the SMB packet capture.
 
-
 ## SMB / CIFS Versions
 
 | Version | Supported | Features |
@@ -511,19 +509,19 @@ smbget -R smb://<TARGET_IP>/anonymous
 
 ```bash
 smbmap -H <TARGET_IP>
-smbmap -u "<USER>" -p "<PASS>" -H <TARGET_IP>
-smbmap -u "<USER>" -p "<NT>:<LM>" -H <TARGET_IP>
-smbmap -R -u "<USER>" -p "<PASS>" -H <TARGET_IP>
+smbmap -u '<USERNAME>' -p '<PASSWORD>' -H <TARGET_IP>
+smbmap -u '<USERNAME>' -p '<LM_HASH>:<NT_HASH>' -H <TARGET_IP>
+smbmap -R -u '<USERNAME>' -p '<PASSWORD>' -H <TARGET_IP>
 smbmap -H <TARGET_IP> -r --depth 10 -A Groups.xml
 ```
 
-### NetExec (`nxc`) / CrackMapExec
+### NetExec (`nxc`)
 
 ```bash
-netexec smb <TARGET_IP> -u '' -p '' --shares
-netexec smb <TARGET_IP> -u 'guest' -p '' --shares
-netexec smb <TARGET_IP> -u '' -p '' --rid-brute
-netexec smb hosts.txt -u Administrator -H <NTLM_HASH> --local-auth
+nxc smb <TARGET_IP> -u '' -p '' --shares
+nxc smb <TARGET_IP> -u 'guest' -p '' --shares
+nxc smb <TARGET_IP> -u '' -p '' --rid-brute
+nxc smb <TARGETS_FILE> -u '<USERNAME>' -H '<NT_HASH>' --local-auth
 ```
 
 ### Windows `net view` / `net use`
@@ -547,10 +545,10 @@ enum4linux -a <TARGET_IP>
 ```bash
 nmap -p 445 --script smb-protocols,smb-security-mode <TARGET_IP>
 nmap -p 445 --script smb-os-discovery,smb-enum-shares,smb-enum-users <TARGET_IP>
-nmap -p 445 --script smb-enum-sessions,smb-server-stats,smb-enum-domains,smb-enum-groups,smb-enum-services,smb-ls --script-args smbusername=<USER>,smbpassword=<PASS> <TARGET_IP>
+nmap -p 445 --script smb-enum-sessions,smb-server-stats,smb-enum-domains,smb-enum-groups,smb-enum-services,smb-ls --script-args smbusername='<USERNAME>',smbpassword='<PASSWORD>' <TARGET_IP>
 ```
 
-### `rpcclient` & `samrdump.py`
+### `rpcclient` & `impacket-samrdump`
 
 ```bash
 rpcclient -U "" -N <TARGET_IP>
@@ -559,7 +557,7 @@ rpcclient -U "" -N <TARGET_IP>
 # RID brute-force loop
 for i in $(seq 500 1100); do rpcclient -N -U "" <TARGET_IP> -c "queryuser 0x$(printf '%x\n' $i)" | grep "User Name\|user_rid\|group_rid" && echo ""; done
 
-samrdump.py <TARGET_IP>
+impacket-samrdump <TARGET_IP>
 ```
 
 ### Hydra & Metasploit

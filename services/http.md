@@ -1,6 +1,5 @@
 # HTTP
 
-
 ## Initial Checks
 
 ```bash

@@ -1,6 +1,5 @@
 # LDAP
 
-
 Reference: [LDAP Enumeration with ldapsearch - Shinning Star](https://myshinningstar.com/2024/10/23/ldap-enumeration-with-ldapsearch/)
 
 Install the OpenLDAP client utilities:
@@ -159,7 +158,7 @@ nxc ldap <TARGET_IP> -u <USERS_FILE> -p '' \
   --asreproast <ASREP_OUTPUT>
 ```
 
-See [Kerberoasting](../initial-attacks/kerberoasting.md), including [targetedKerberoast](../initial-attacks/kerberoasting.md#targeted-kerberoasting) for users without an existing SPN, and [AS-REP Roasting](../initial-attacks/asreproasting.md).
+See [Kerberoasting](../ad/kerberoasting.md), including [targetedKerberoast](../ad/kerberoasting.md#targeted-kerberoasting) for users without an existing SPN, and [AS-REP Roasting](../ad/asreproasting.md).
 
 ### BloodHound Collection
 

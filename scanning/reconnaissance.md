@@ -1,6 +1,5 @@
 # Reconnaissance
 
-
 ## External Discovery
 
 Start broad, then narrow:

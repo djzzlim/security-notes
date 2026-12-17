@@ -1,6 +1,5 @@
 # Engagement Workflow
 
-
 ## 1. Scope and Authorization
 
 Before touching a target, confirm:

@@ -1,6 +1,5 @@
 # Methodology
 
-
 A repeatable workflow for authorized security testing. Adapt the depth and order to the scope, but keep the reasoning consistent.
 
 | Phase | Page | Focus |

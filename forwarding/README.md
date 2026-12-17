@@ -1,8 +1,6 @@
 # Forwarding
 
-
 Pivot and tunnel traffic only within the authorized scope.
-
 
 ## Notes
 

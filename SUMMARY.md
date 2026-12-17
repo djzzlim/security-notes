@@ -54,10 +54,14 @@
 * [AS-REP Roasting](ad/asreproasting.md)
 * [Kerberoasting](ad/kerberoasting.md)
 * [Password Spraying](ad/password-spraying.md)
-* [GenericWrite and RBCD](ad/genericwrite-rbcd.md)
-* [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
+* [AD ACL Abuse](ad/ad-acl-abuse.md)
+* [AD Account & Configuration Misconfigurations](ad/ad-misconfigs.md)
 * [ADCS Attack](ad/adcs.md)
+* [ADCS Template & ACL Abuses](ad/adcs-templates.md)
+* [ADCS Relay & CA Server Attacks](ad/adcs-relay-and-ca.md)
 * [Delegation Attacks](ad/delegation.md)
+* [Unconstrained & Constrained Delegation](ad/delegation-unconstrained-constrained.md)
+* [Resource-Based Constrained Delegation (RBCD)](ad/delegation-rbcd.md)
 
 ## Lateral Movement
 

@@ -1,5 +1,6 @@
 # AD Enumeration
 
+Local Windows enumeration commands for an initial foothold, plus a reference matrix for remote protocol and tool-based enumeration.
 
 ## Local Context
 
@@ -33,40 +34,16 @@ net share
 net session
 ```
 
-## SMB Enumeration
+## Remote Enumeration Reference
 
-See [SMB](../services/smb.md) for share, file, and RID enumeration.
-
-```bash
-nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --shares
-nxc smb <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --users
-```
-
-## LDAP Enumeration
-
-See [LDAP](../services/ldap.md) for `ldapsearch` filters and attribute searches.
-
-```bash
-nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --users
-nxc ldap <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>' --groups
-```
-
-## Protocol Pages
-
-For protocol coverage, authentication methods, modules, and credential operations, see [SMB](../services/smb.md) and [LDAP](../services/ldap.md).
-
-## BloodyAD
-
-For targeted LDAP/SAMR reads and permission abuse, see [BloodyAD](bloodyad.md). It includes the `GenericWrite` to RBCD example and the follow-up S4U2Proxy step.
-
-## Remote Management
-
-Use only with valid authorization and the correct account privileges.
-
-```bash
-nxc winrm <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>'
-nxc rdp <TARGET_IP> -u '<USERNAME>' -p '<PASSWORD>'
-```
+| Focus | Canonical Page |
+|---|---|
+| SMB shares, files, RID cycling | [SMB](../services/smb.md) |
+| LDAP filters and attribute searches | [LDAP](../services/ldap.md) |
+| Protocol enumeration & credential validation | [NetExec (`nxc`)](netexec.md) |
+| Targeted LDAP/SAMR object & ACL reads | [BloodyAD](bloodyad.md) |
+| Relationship collection & attack paths | [BloodHound & SharpHound](bloodhound.md) |
+| Remote management (`winrm`, `rdp`, `ssh`) | [Remote Management](../lateral/remote-management.md) |
 
 ## Enumeration Questions
 

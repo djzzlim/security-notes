@@ -1,6 +1,5 @@
 # Note Template
 
-
 > Copy this template into a new page, replace the placeholders, and add the page to `SUMMARY.md`.
 
 ## Context

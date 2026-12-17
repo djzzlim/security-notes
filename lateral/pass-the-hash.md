@@ -1,6 +1,5 @@
 # Pass-the-Hash
 
-
 Pass-the-Hash authenticates with an NT hash instead of the cleartext password.
 
 ## NetExec

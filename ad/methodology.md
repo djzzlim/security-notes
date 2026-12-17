@@ -1,6 +1,5 @@
 # AD Methodology
 
-
 Use this as a checklist, not a fixed script. The order changes with the access you have and the rules of engagement.
 
 | Step | Action |

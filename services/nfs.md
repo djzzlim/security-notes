@@ -1,6 +1,5 @@
 # NFS
 
-
 ```bash
 showmount -e <TARGET_IP>
 nxc nfs <TARGET_IP> --enum-shares
@@ -18,7 +17,6 @@ Review:
 * `root_squash` versus `no_root_squash`
 * File ownership and permissions
 * Writable directories and configuration files
-
 
 ## NFS Versions
 

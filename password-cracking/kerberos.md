@@ -1,6 +1,5 @@
 # Kerberos
 
-
 ## Hashcat
 
 ```bash

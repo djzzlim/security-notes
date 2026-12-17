@@ -1,6 +1,5 @@
 # Password Spraying
 
-
 Password spraying tries one password across many users. Check the domain password policy and lockout threshold first.
 
 ## Check the Policy

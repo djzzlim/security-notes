@@ -1,8 +1,6 @@
 # Password Cracking
 
-
 Cracking workflows for hashes captured during authorized testing. Keep captured material outside the repository.
-
 
 ## Notes
 

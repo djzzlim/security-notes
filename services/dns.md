@@ -35,8 +35,8 @@ Zone transfers synchronize zone files between primary (master) and secondary (sl
 dig ns zonetransfer.me
 
 # Attempt AXFR zone transfer
-dig axfr inlanefreight.htb @10.129.14.128
-dig axfr internal.inlanefreight.htb @10.129.14.128
+dig axfr <DOMAIN> @<DNS_IP>
+dig axfr internal.<DOMAIN> @<DNS_IP>
 dig axfr zonetransfer.me @nsztm2.digi.ninja
 ```
 
@@ -63,13 +63,13 @@ ls -d nsztm2.digi.ninja
 ### Version Query (CHAOS)
 
 ```bash
-dig CH TXT version.bind @10.129.120.85
+dig CH TXT version.bind @<DNS_IP>
 ```
 
 ### `dnsrecon`
 
 ```bash
-./dnsrecon.py -d zonetransfer.me -z
+dnsrecon -d zonetransfer.me -z
 dnsrecon -d zonetransfer.me -t axfr
 ```
 
@@ -77,7 +77,7 @@ dnsrecon -d zonetransfer.me -t axfr
 
 ```bash
 dnsenum zonetransfer.me
-dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb
+dnsenum --dnsserver <DNS_IP> --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt <DOMAIN>
 ```
 
 ### `fierce` & `dnsmap`
@@ -100,13 +100,13 @@ nmap --script dns-srv-enum --script-args "dns-srv-enum.domain='zonetransfer.me'"
 ## Telnet Connectivity & Command Execution Check
 
 ```bash
-telnet $IP $PORT
+telnet <TARGET_IP> <PORT>
 ```
 
 If command execution is suspected, listen for ICMP locally and ping from the target:
 
 ```bash
-sudo tcpdump ip proto \\icmp -i tun0
+sudo tcpdump -i tun0 icmp
 ```
 
 ```text

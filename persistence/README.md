@@ -1,6 +1,5 @@
 # Persistence
 
-
 Persistence is rarely appropriate for a lab and must be explicitly authorized on an engagement. Document every change and remove it during cleanup.
 
 ## Common Areas

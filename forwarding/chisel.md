@@ -1,6 +1,5 @@
 # Chisel
 
-
 Chisel creates TCP tunnels over HTTP. Keep the server and client versions aligned.
 
 ## Server

@@ -27,12 +27,12 @@ Useful SQL commands:
 
 ```sql
 show databases;
-use <database>;
+use <DATABASE>;
 show tables;
-show columns from <table>;
-select * from <table>;
+show columns from <TABLE>;
+select * from <TABLE>;
 select version();
-UPDATE wp_users SET user_pass = MD5('password123') WHERE user_login = 'admin';
+UPDATE wp_users SET user_pass = MD5('<NEW_PASSWORD>') WHERE user_login = '<USERNAME>';
 ```
 
 ## Dangerous Configuration Settings

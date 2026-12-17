@@ -1,6 +1,6 @@
 # BloodHound & SharpHound
 
-BloodHound maps Active Directory relationships using graph theory to identify attack paths to Domain Admin.
+BloodHound handles **relationship collection and attack-path analysis** using graph theory to identify paths to high-value targets. For protocol enumeration, see [NetExec (`nxc`)](netexec.md); for executing LDAP/SAMR object modifications, see [BloodyAD](bloodyad.md).
 
 ## Data Collection
 
@@ -12,11 +12,9 @@ BloodHound maps Active Directory relationships using graph theory to identify at
 .\SharpHound.exe -c DCOnly
 .\SharpHound.exe --CollectionMethod Session --Loop --Loopduration 05:00:00
 
-# From non-domain-joined machine
-runas /netonly /user:DOMAIN\User1 cmd.exe
-SharpHound.exe -d domain.local
+runas /netonly /user:<DOMAIN>\<USERNAME> cmd.exe
+SharpHound.exe -d <DOMAIN>
 
-# SOAPHound (uses ADWS instead of LDAP)
 SOAPHound.exe --showstats -c c:\temp\cache.txt
 SOAPHound.exe -c c:\temp\cache.txt --bhdump -o c:\temp\bloodhound-output
 ```
@@ -24,8 +22,8 @@ SOAPHound.exe -c c:\temp\cache.txt --bhdump -o c:\temp\bloodhound-output
 ### Linux (`bloodhound-python`)
 
 ```bash
-bloodhound-python -d domain.local -u user -p pass -c All -ns <DC_IP> -o ./output/
-bloodhound-python -d domain.local -u user -p pass -c All --zip -ns <DC_IP>
+bloodhound-python -d <DOMAIN> -u '<USERNAME>' -p '<PASSWORD>' -c All -ns <DC_IP> -o ./output/
+bloodhound-python -d <DOMAIN> -u '<USERNAME>' -p '<PASSWORD>' -c All --zip -ns <DC_IP>
 ```
 
 ## Key Relationships

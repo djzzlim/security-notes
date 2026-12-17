@@ -1,8 +1,6 @@
 # Services
 
-
 Service-specific enumeration notes. Start with [Scanning](../scanning/README.md), then use the page for each open port.
-
 
 ## NetExec Setup
 

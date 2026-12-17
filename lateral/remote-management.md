@@ -1,6 +1,5 @@
 # Remote Management
 
-
 Use the least invasive remote-management path that proves access.
 
 ## WinRM

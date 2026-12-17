@@ -1,6 +1,5 @@
 # Kerberoasting
 
-
 Any valid domain account can request service tickets for accounts with an SPN. The ticket is encrypted with the service account password hash.
 
 ## Linux
@@ -17,7 +16,7 @@ nxc ldap <DC_IP> -u '<USERNAME>' -p '<PASSWORD>' \
 
 ## Targeted Kerberoasting
 
-[targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast) works like `GetUserSPNs.py` and `nxc` for accounts that already have an SPN, but it also handles users without one. If the current account has write access to `servicePrincipalName` on a target user, the tool sets a temporary SPN, requests the ticket, then removes the SPN.
+[targetedKerberoast](https://github.com/ShutdownRepo/targetedKerberoast) works like `impacket-GetUserSPNs` and `nxc` for accounts that already have an SPN, but it also handles users without one. If the current account has write access to `servicePrincipalName` on a target user, the tool sets a temporary SPN, requests the ticket, then removes the SPN.
 
 That write access is the prerequisite. It will not work against arbitrary users without an ACL path.
 

@@ -1,8 +1,6 @@
 # Linux PrivEsc
 
-
 Local Linux enumeration and privilege-escalation checks.
-
 
 ## Order
 

@@ -1,6 +1,5 @@
 # Linux PrivEsc Checklist
 
-
 ## System Information
 
 ```bash

