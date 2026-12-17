@@ -45,6 +45,7 @@
 * [01 · Methodology & Enumeration](ad/README.md)
   * [AD Methodology](ad/methodology.md)
   * [AD Enumeration](ad/enumeration.md)
+  * [AD LDAP Search Queries](ad/ldap-queries.md)
 * [02 · Authentication & Credentials](ad/no-credentials.md)
   * [No Credentials](ad/no-credentials.md)
   * [Username - No Password](ad/username-no-password.md)
@@ -67,6 +68,7 @@
   * [ADCS Attacks](ad/adcs.md)
     * [ADCS Template & ACL Abuses](ad/adcs-templates.md)
     * [ADCS Relay & CA Server Attacks](ad/adcs-relay-and-ca.md)
+  * [AD FS Attacks](ad/adfs.md)
 
 ## Lateral Movement
 
