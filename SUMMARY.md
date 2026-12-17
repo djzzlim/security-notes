@@ -74,8 +74,10 @@
 
 ## Lateral Movement
 
+* [Overview](lateral/README.md)
 * [Pass-the-Hash](lateral/pass-the-hash.md)
-* [Remote Management](lateral/remote-management.md)
+* [Remote Management & Execution](lateral/remote-management.md)
+* [RMM, Deployment & WSUS Abuse](lateral/rmm-and-wsus.md)
 
 ## Persistence
 
