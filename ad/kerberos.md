@@ -16,19 +16,20 @@ Kerberos is the default authentication protocol in Windows Active Directory.
 ## Authentication Flow (6 Steps)
 
 ```text
-Client                    KDC (DC)                 Service Server
-  |--1. AS-REQ-------------->|                            |
-  |   (User + Enc Timestamp) |                            |
-  |<-2. AS-REP---------------|                            |
-  |   (TGT + Session Key)    |                            |
-  |--3. TGS-REQ------------->|                            |
-  |   (TGT + SPN)            |                            |
-  |<-4. TGS-REP--------------|                            |
-  |   (Service Ticket)       |                            |
-  |--5. AP-REQ----------------------------------->|       |
-  |   (Service Ticket)                            |       |
-  |<-6. AP-REP------------------------------------|       |
-      (Access Granted)
+Client                    KDC (DC)                    Service Server
+  |                          |                              |
+  |--1. AS-REQ-------------->|                              |
+  |  (User + Enc Timestamp)  |                              |
+  |<-2. AS-REP---------------|                              |
+  |  (TGT + Session Key)     |                              |
+  |--3. TGS-REQ------------->|                              |
+  |  (TGT + SPN)             |                              |
+  |<-4. TGS-REP--------------|                              |
+  |  (Service Ticket)        |                              |
+  |--5. AP-REQ--------------------------------------------->|
+  |  (Service Ticket)                                       |
+  |<-6. AP-REP----------------------------------------------|
+     (Access Granted)
 ```
 
 1. **AS-REQ**: Client sends username + timestamp encrypted with a key derived from the user's password (pre-authentication).
