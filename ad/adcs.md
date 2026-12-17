@@ -49,14 +49,14 @@ Key flags to look for:
 |---|---|---|
 | `msPKI-Certificate-Name-Flag` | `0x1` (`ENROLLEE_SUPPLIES_SUBJECT`) | Requester can set SAN → ESC1 |
 | `msPKI-Enrollment-Flag` | `0x2` (`PEND_ALL_REQUESTS`) | Manager approval required (safe) |
-| `msPKI-RA-Application-Policies` | Any Purpose OID | ESC2 |
+| `pKIExtendedKeyUsage` | Any Purpose OID (or empty) | ESC2 |
 | EKU | Certificate Request Agent | ESC3 |
 | `CT_FLAG_NO_SECURITY_EXTENSION` | set | ESC9 / ESC16 |
 
 ---
 
 
-## ADCS Attack Pages
+## ADCS Attacks Pages
 
 | Category | Covered Techniques | Page |
 |---|---|---|

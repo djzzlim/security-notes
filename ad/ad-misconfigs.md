@@ -1,4 +1,4 @@
-# AD Account & Configuration Misconfigurations
+# AD Account Misconfigurations
 
 ## Password Misconfigurations
 

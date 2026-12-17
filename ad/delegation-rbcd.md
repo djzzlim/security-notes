@@ -9,11 +9,11 @@
 - Traditional delegation: the source says "I can delegate TO these targets".
 - RBCD: the target says "These sources are allowed to delegate TO ME".
 - Attribute on the target computer: `msDS-AllowedToActOnBehalfOfOtherIdentity`. It holds the SID of each account allowed to delegate to this computer.
-- Any account with `GenericWrite` or `GenericAll` on the target computer object can set it. Domain Admin is not needed.
+- Any account with permission to modify `msDS-AllowedToActOnBehalfOfOtherIdentity` on the target computer object (e.g., `GenericWrite`, `GenericAll`, `WriteProperty` on that attribute, or `WriteDACL`/`WriteOwner` to grant it) can set RBCD. Domain Admin is not needed.
 
 Common ways to get RBCD:
 
-1. `GenericWrite` or `GenericAll` on the target computer object
+1. Permission to write `msDS-AllowedToActOnBehalfOfOtherIdentity` on the target computer object (e.g., `GenericWrite`, `GenericAll`, or `WriteProperty`)
 2. `WriteProperty` on the target computer
 3. `WriteDACL` on the target computer (change the ACL first)
 4. Ownership of the target computer object

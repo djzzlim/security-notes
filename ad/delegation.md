@@ -31,7 +31,7 @@ Delegation lets a service impersonate a user and access other resources for that
 | Extension | Meaning |
 |---|---|
 | S4U2Self | A service gets a TGS for any user **to itself**. No password or TGT of the target user is needed. It creates an "impersonated" service ticket. |
-| S4U2Proxy | A service uses the S4U2Self ticket to get a TGS to **another** service for that user. The S4U2Self ticket must be forwardable. This is how constrained delegation works. |
+| S4U2Proxy | A service uses the S4U2Self ticket to get a TGS to **another** service for that user. Classic Constrained Delegation requires a forwardable S4U2Self ticket; RBCD is an exception and can still succeed with a non-forwardable S4U2Self ticket. |
 
 ```text
 Attacker (compromised account with delegation)
@@ -50,7 +50,7 @@ Attacker (compromised account with delegation)
 | Who controls it | Admin on the service | Admin on the service | Admin on the resource (target) |
 | Scope | Any service | Specific SPNs only | Set by the target |
 | Ticket stored | Full TGT | No (uses S4U) | No (uses S4U) |
-| Requires Domain Admin to set | Yes | Yes | No (just `GenericWrite`) |
+| Requires Domain Admin to set | Yes | Yes | No (write access to `msDS-AllowedToActOnBehalfOfOtherIdentity`, e.g. `GenericWrite`) |
 | Attack prerequisite | Compromise the server | Compromise the account | Write access on the computer object |
 | S4U used | No | S4U2Self + S4U2Proxy | S4U2Self + S4U2Proxy |
 | AD attribute | `userAccountControl` flag | `msDS-AllowedToDelegateTo` | `msDS-AllowedToActOnBehalfOfOtherIdentity` |
