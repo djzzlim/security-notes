@@ -57,6 +57,7 @@
 * [GenericWrite and RBCD](ad/genericwrite-rbcd.md)
 * [AD Misconfigurations & Linux in AD](ad/ad-misconfigs.md)
 * [ADCS Attack](ad/adcs.md)
+* [Delegation Attacks](ad/delegation.md)
 
 ## Lateral Movement
 
