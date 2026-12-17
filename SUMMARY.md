@@ -70,6 +70,7 @@
     * [ADCS Template & ACL Abuses](ad/adcs-templates.md)
     * [ADCS Relay & CA Server Attacks](ad/adcs-relay-and-ca.md)
   * [AD FS Attacks](ad/adfs.md)
+  * [Cross-Forest Trusts](ad/cross-forest-trusts.md)
 
 ## Lateral Movement
 
