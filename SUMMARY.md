@@ -55,6 +55,7 @@
   * [NetExec (nxc)](ad/netexec.md)
   * [BloodyAD](ad/bloodyad.md)
   * [BloodHound & SharpHound](ad/bloodhound.md)
+    * [BloodHound Cypher Queries](ad/bloodhound-cypher.md)
 * [04 · Initial Access](ad/asreproasting.md)
   * [AS-REP Roasting](ad/asreproasting.md)
   * [Kerberoasting](ad/kerberoasting.md)

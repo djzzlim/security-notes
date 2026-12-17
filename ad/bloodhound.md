@@ -38,24 +38,23 @@ bloodhound-python -d <DOMAIN> -u '<USERNAME>' -p '<PASSWORD>' -c All --zip -ns <
 | `AddMember` | Add users to group |
 | `AllExtendedRights` | Includes replication rights (DCSync) |
 
-## Useful Neo4j Queries
+## Useful Neo4j / BloodHound CE Queries
+
+For the complete BloodHound CE Cypher query reference (enumeration, ACL abuse, delegation, ADCS, lateral movement, privilege escalation, persistence, and detection), see [BloodHound Cypher Queries](bloodhound-cypher.md).
 
 ```cypher
-# AS-REP Roastable
-MATCH (u:User {dontrepreauth:true}) RETURN u
+// AS-REP Roastable (BloodHound CE uses dontreqpreauth; legacy BH uses dontrepreauth)
+MATCH (u:User {dontreqpreauth: true, enabled: true}) RETURN u
 
-# Kerberoastable
-MATCH (u:User {hasspn:true}) RETURN u
+// Kerberoastable
+MATCH (u:User {hasspn: true, enabled: true}) RETURN u
 
-# Shortest path from Kerberoastable user
-MATCH (u:User {hasspn:true}), (c:Computer), p=shortestPath((u)-[*1..]->(c)) RETURN p
+// Shortest path to Domain Admins
+MATCH p=shortestPath((u:User {name: '<USERNAME>@<DOMAIN>'})-[*1..15]->(g:Group {name: 'DOMAIN ADMINS@<DOMAIN>'})) RETURN p
 
-# Unconstrained Delegation computers
-MATCH (c:Computer {unconstraineddelegation:true}) RETURN c
+// Unconstrained Delegation computers
+MATCH (c:Computer {unconstraineddelegation: true, enabled: true}) RETURN c
 
-# LAPS enabled
-MATCH (c:Computer {haslaps:true}) RETURN c
-
-# Potential SQL Admins
-MATCH p=(u:User)-[:SQLAdmin]->(c:Computer) RETURN p
+// LAPS enabled
+MATCH (c:Computer {haslaps: true}) RETURN c
 ```
