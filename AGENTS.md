@@ -7,8 +7,8 @@ Guidance for AI assistants reading, editing, or adding notes in this repository.
 This is a **public GitBook working notebook** for offensive security, penetration testing, OSCP/lab exam prep, and defensive takeaways.
 
 - **Publishing setup:** [.gitbook.yaml](.gitbook.yaml) uses [README.md](README.md) as the landing page and [SUMMARY.md](SUMMARY.md) as the sidebar navigation.
-- **GitBook sync:** Pushing to `main` on `origin` updates the published GitBook site. Only commit and push when explicitly asked.
-- **Keep repo meta-files out of GitBook:** Do **not** add `AGENTS.md` (or similar instruction files) to `SUMMARY.md`.
+- **GitBook sync:** Pushing to `main` on `origin` updates the published GitBook site. Only commit and push when explicitly asked, and never push after importing/refactoring notes until the completeness check and `scripts/validate-notes.ps1` pass and the user approves.
+- **Keep repo meta-files out of GitBook:** Do **not** add `AGENTS.md`, `scripts/`, or hook files to `SUMMARY.md`.
 
 ---
 
@@ -79,17 +79,29 @@ Match the note type you are editing:
 - **Filenames:** Lowercase `kebab-case` (`example-topic.md`), except section `README.md` files and root `SUMMARY.md`.
 - **Adding a new page:**
   1. Place it in the matching topic folder.
-  2. Add it to `SUMMARY.md` under the appropriate `##` section.
-  3. Keep `SUMMARY.md` navigation **flat** under `## Active Directory` (single-level `* [Title](ad/file.md)` bullets, no nested sub-lists).
+  2. Add it to `SUMMARY.md` under the appropriate `##` section (for `## Active Directory`, place it inside the appropriate `01`–`05` group or as a nested child page).
+  3. Every link in `SUMMARY.md` must point to a **unique** `.md` file (give parent group headings their own overview hub page rather than pointing to the first child page, so GitBook does not collapse entries).
   4. Verify all relative links resolve and all fenced code blocks are balanced.
+
+---
+
+## Source-to-Note Completeness & Pre-Push Gate
+
+Whenever importing, converting, or refactoring notes from a source (HTML file, Markdown, or pasted text):
+
+1. **Section-by-section audit:** Extract all headings, commands/tools, tables, and detection Event IDs from the source and verify each one is either included in the target note(s) or explicitly accounted for (relocated or intentionally omitted).
+2. **Present the coverage checklist first:** Show the user a concise section-by-section verification summary and wait for approval before running `git push` (unless the user explicitly asks to push immediately after verification).
+3. **Run local validation:** Execute `powershell -ExecutionPolicy Bypass -File scripts/validate-notes.ps1` before committing or pushing.
 
 ---
 
 ## Validation Checklist Before Finishing Edits
 
+- [ ] Source-to-note completeness verified (all source sections, commands, tables, and Event IDs accounted for).
 - [ ] No real secrets, flags, credentials, hashes, or internal hostnames/IPs introduced.
 - [ ] Placeholders use `<UPPER_SNAKE_CASE>` consistently.
 - [ ] Blank lines separate headings, prose, tables, and fenced code blocks.
 - [ ] Fenced code blocks are balanced and use accurate language tags (`bash`, `cmd`, `powershell`, `text`, etc.).
 - [ ] No Obsidian `[[...]]` links; relative `.md` links resolve to existing files.
-- [ ] Any new note is added to `SUMMARY.md` (with flat bullets under `## Active Directory`).
+- [ ] Any new note is added to `SUMMARY.md` with a unique `.md` target (never duplicating a child page URL).
+- [ ] `scripts/validate-notes.ps1` passes with zero errors (enforced automatically by `.git/hooks/pre-push`).
