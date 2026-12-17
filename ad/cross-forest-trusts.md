@@ -157,7 +157,7 @@ KRB5CCNAME=<CCACHE_FILE> impacket-secretsdump -k -no-pass '<TARGET_DOMAIN>/<TARG
 
 ## 5. `SIDHistory` Injection Attack
 
-If SID Filtering (`0x4` / `QUARANTINED_DOMAIN`) is disabled on the trust, injecting a privileged target-forest SID (e.g., `S-1-5-21-...-512`) into a source-forest user's `SIDHistory` grants those privileges across the trust.
+If SID Filtering (`0x4` / `QUARANTINED_DOMAIN`) is disabled on the trust, injecting a privileged target-forest SID (e.g., `S-1-5-21-...-512`) into a source-forest user's `SIDHistory` grants those privileges across the trust. For the full `SIDHistory` guide (local/intra-domain injection, DSInternals/ADSI, `ExtraSIDs` forgery, Silver + `ExtraSIDs`, and SID Filtering verification), see [SID History Abuse](sid-history.md).
 
 ```powershell
 # 1. Verify SID Filtering is disabled (TrustAttributes does NOT include 0x4)

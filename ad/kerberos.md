@@ -52,4 +52,5 @@ impacket-ticketConverter ticket.ccache ticket.kirbi
 | **AS-REP Roasting** | Request AS-REP for users without Kerberos pre-authentication | [AS-REP Roasting](asreproasting.md) |
 | **Kerberoasting** | Request TGS-REP for accounts with SPNs and crack offline | [Kerberoasting](kerberoasting.md) |
 | **Delegation Attacks** | Abuse Unconstrained, Constrained, or RBCD ticket forwarding | [Delegation Attacks](delegation.md) |
+| **Kerberos Ticket Attacks** | Forged tickets (Golden, Silver, Diamond, Sapphire, Platinum, Bronze Bit) & PtT/OpTH | [Kerberos Ticket Attacks](kerberos-tickets.md) |
 | **Pass-the-Ticket / PtH** | Reuse exported `.kirbi`/`.ccache` tickets or NTLM hashes | [Pass-the-Hash](../lateral/pass-the-hash.md) |

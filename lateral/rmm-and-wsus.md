@@ -38,6 +38,8 @@ python3 mremoteng_decrypt.py -f confCons.xml
 
 ### SCCM / ConfigMgr
 
+> For the complete SCCM/MECM attack lifecycle (`CRED-*`, `PXEThief`, `TAKEOVER-*`, Site DB, `AdminService`, `CMPivot`), see [SCCM / MECM Attacks](../ad/sccm.md).
+
 ```cmd
 :: Locate SCCM server via DC/DNS and query with SharpSCCM
 nltest /dsgetdc:<DOMAIN> /force
@@ -55,7 +57,7 @@ Get-WmiObject -Namespace root\ccm -ClassName SMS_Client
 ### PDQ Deploy & GPO
 
 * **PDQ Deploy:** Deployment credentials/database typically reside at `C:\ProgramData\Admin Arsenal\PDQ Deploy\Database.db`. Console access allows deploying packages as `SYSTEM` across managed targets.
-* **GPO Software / Task Deployment:** See [AD ACL Abuse — GPO Attacks](../ad/ad-acl-abuse.md#5-group-policy-gpo-attacks).
+* **GPO Software / Task Deployment:** See [GPO Abuse](../ad/gpo-abuse.md).
 
 ---
 

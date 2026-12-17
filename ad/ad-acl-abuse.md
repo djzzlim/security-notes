@@ -258,6 +258,8 @@ KRB5CCNAME='Administrator@cifs_<DC_FQDN>.ccache' impacket-secretsdump -k -no-pas
 
 Write permissions (`GenericAll`, `GenericWrite`, `WriteProperty`, `WriteDACL`, `WriteOwner`) on a GPO linked to an OU allow pushing local admin additions, scheduled tasks, startup scripts, or user rights to every computer/user in that OU on GPO refresh (~90 minutes, or forced via `gpupdate /force`).
 
+> For the full GPO enumeration, manual XML/`GPT.INI` `versionNumber` editing, GPO creation/ACL escalation, and detection walkthrough, see [GPO Abuse](gpo-abuse.md).
+
 ```powershell
 # Find writable GPOs & linked OUs (PowerView)
 Get-DomainGPO | Get-DomainObjectAcl -ResolveGUIDs | Where-Object {

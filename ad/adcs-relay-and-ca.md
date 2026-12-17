@@ -1,6 +1,6 @@
 # ADCS Relay & CA Server Attacks
 
-> Parent page: [ADCS Attack](adcs.md)
+> Parent page: [ADCS Attack](adcs.md) | Related: [NTLM Relay Attacks](ntlm-relay.md)
 
 ## 9. ESC8 — NTLM Relay to AD CS HTTP Endpoints
 

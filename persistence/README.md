@@ -15,3 +15,5 @@ Persistence is rarely appropriate for a lab and must be explicitly authorized on
 ## Rule
 
 If you cannot describe how to remove a persistence mechanism, do not create it.
+
+For domain-level and Active Directory persistence techniques (`KRBTGT`, Skeleton Key, DSRM, `AdminSDHolder`, `DCShadow`, ACL/GPO backdoors, and host persistence mechanisms), see [AD Persistence](../ad/ad-persistence.md).

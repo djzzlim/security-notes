@@ -46,6 +46,7 @@
   * [AD Methodology](ad/methodology.md)
   * [AD Enumeration](ad/enumeration.md)
   * [AD LDAP Search Queries](ad/ldap-queries.md)
+  * [Linux in Active Directory](ad/linux-in-ad.md)
 * [02 · Authentication & Credentials](ad/auth-credentials.md)
   * [No Credentials](ad/no-credentials.md)
   * [Username - No Password](ad/username-no-password.md)
@@ -62,7 +63,12 @@
   * [Password Spraying](ad/password-spraying.md)
 * [05 · Active Directory Abuse](ad/ad-abuse.md)
   * [AD ACL Abuse](ad/ad-acl-abuse.md)
+    * [GPO Abuse](ad/gpo-abuse.md)
   * [AD Account Misconfigurations](ad/ad-misconfigs.md)
+  * [Kerberos Ticket Attacks](ad/kerberos-tickets.md)
+  * [NTLM Relay Attacks](ad/ntlm-relay.md)
+  * [SID History Abuse](ad/sid-history.md)
+  * [AD Persistence](ad/ad-persistence.md)
   * [Delegation Attacks](ad/delegation.md)
     * [Unconstrained & Constrained Delegation](ad/delegation-unconstrained-constrained.md)
     * [Resource-Based Constrained Delegation (RBCD)](ad/delegation-rbcd.md)
@@ -71,6 +77,8 @@
     * [ADCS Relay & CA Server Attacks](ad/adcs-relay-and-ca.md)
   * [AD FS Attacks](ad/adfs.md)
   * [Cross-Forest Trusts](ad/cross-forest-trusts.md)
+  * [Exchange Attacks](ad/exchange.md)
+  * [SCCM / MECM Attacks](ad/sccm.md)
 
 ## Lateral Movement
 
